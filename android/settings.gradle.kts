@@ -24,4 +24,8 @@ dependencyResolutionManagement {
 
 rootProject.name = "AwesomeNotes"
 include(":app")
- 
+include(":core")
+include(":feature")
+include(":core:database")
+include(":core:designsystem")
+include(":core:network")
