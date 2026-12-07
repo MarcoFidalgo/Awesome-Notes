@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)
 }
 
 android {
@@ -29,4 +30,8 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     implementation(libs.room3.runtime)
     ksp(libs.room3.compiler)
+
+    // Hilt
+    implementation(libs.bundles.hilt)
+    ksp(libs.hilt.compiler)
 }
