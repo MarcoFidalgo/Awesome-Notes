@@ -38,4 +38,31 @@ class NoteService(
     fun findById(noteId: UUID, userId: UUID): Note {
         return noteRepository.findByIdAndUserId(noteId, userId) ?: throw IllegalArgumentException("Note not found")
     }
+
+    fun update(
+        noteId: UUID,
+        userId: UUID,
+        title: String,
+        content: String?,
+        latitude: Double?,
+        longitude: Double?
+    ): Note {
+        val note = findById(noteId, userId)
+
+        note.title = title
+        note.content = content
+        note.latitude = latitude
+        note.longitude = longitude
+
+        return noteRepository.save(note)
+    }
+
+    fun delete(
+        noteId: UUID,
+        userId: UUID
+    ) {
+        val note = findById(noteId, userId)
+
+        noteRepository.delete(note)
+    }
 }
