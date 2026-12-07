@@ -1,6 +1,7 @@
 package com.marcofidalgo.awesomenotes.backend.service
 
 import com.marcofidalgo.awesomenotes.backend.entity.Note
+import com.marcofidalgo.awesomenotes.backend.exception.NoteNotFoundException
 import com.marcofidalgo.awesomenotes.backend.repository.NoteRepository
 import com.marcofidalgo.awesomenotes.backend.repository.UserRepository
 import org.springframework.stereotype.Service
@@ -36,7 +37,7 @@ class NoteService(
     }
 
     fun findById(noteId: UUID, userId: UUID): Note {
-        return noteRepository.findByIdAndUserId(noteId, userId) ?: throw IllegalArgumentException("Note not found")
+        return noteRepository.findByIdAndUserId(noteId, userId) ?: throw NoteNotFoundException("Note not found")
     }
 
     fun update(
