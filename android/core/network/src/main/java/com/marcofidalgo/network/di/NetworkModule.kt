@@ -1,6 +1,8 @@
 package com.marcofidalgo.network.di
 
 import com.marcofidalgo.network.data.remote.RetrofitClient
+import com.marcofidalgo.network.data.remote.api.AuthApi
+import com.marcofidalgo.network.data.remote.api.NotesApi
 import com.squareup.moshi.Moshi
 import dagger.Module
 import dagger.Provides
@@ -25,4 +27,12 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideRetrofit(): Retrofit = RetrofitClient.retrofit
+
+    @Provides
+    @Singleton
+    fun provideAuthApi(retrofit: Retrofit): AuthApi = retrofit.create(AuthApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideNotesApi(retrofit: Retrofit): NotesApi = retrofit.create(NotesApi::class.java)
 }
