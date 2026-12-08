@@ -12,6 +12,8 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.marcofidalgo.auth.navigation.AuthRoute
+import com.marcofidalgo.auth.ui.login.LoginScreen
+import com.marcofidalgo.auth.ui.screens.register.RegisterScreen
 import com.marcofidalgo.notes.navigation.NotesRoute
 
 @Composable
@@ -23,15 +25,25 @@ fun NavigationRoot(
 
     val entryProvider: (NavKey) -> NavEntry<NavKey> = entryProvider {
         entry<AuthRoute.Login> {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(text = "Login Screen")
-            }
+            LoginScreen(
+                onNavigateToRegister = {
+                    backstack.add(AuthRoute.Register)
+                },
+                onLoginSuccess = { userId ->
+                    backstack.add(NotesRoute.NotesList)
+                }
+            )
         }
 
         entry<AuthRoute.Register> {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(text = "Register Screen")
-            }
+            RegisterScreen(
+                onNavigateToLogin = {
+                    backstack.removeLastOrNull()
+                },
+                onRegisterSuccess = { userId ->
+                    backstack.add(NotesRoute.NotesList)
+                }
+            )
         }
 
         entry<NotesRoute.NotesList> {
