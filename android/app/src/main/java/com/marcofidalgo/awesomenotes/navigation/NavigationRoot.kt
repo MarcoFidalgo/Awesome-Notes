@@ -15,6 +15,7 @@ import com.marcofidalgo.auth.navigation.AuthRoute
 import com.marcofidalgo.auth.ui.login.LoginScreen
 import com.marcofidalgo.auth.ui.screens.register.RegisterScreen
 import com.marcofidalgo.notes.navigation.NotesRoute
+import com.marcofidalgo.notes.ui.screens.NotesListScreen
 
 @Composable
 fun NavigationRoot(
@@ -30,7 +31,7 @@ fun NavigationRoot(
                     backstack.add(AuthRoute.Register)
                 },
                 onLoginSuccess = { userId ->
-                    backstack.add(NotesRoute.NotesList)
+                    backstack.add(NotesRoute.NotesList(userId = userId))
                 }
             )
         }
@@ -41,20 +42,23 @@ fun NavigationRoot(
                     backstack.removeLastOrNull()
                 },
                 onRegisterSuccess = { userId ->
-                    backstack.add(NotesRoute.NotesList)
+                    backstack.add(NotesRoute.NotesList(userId = userId))
                 }
             )
         }
 
-        entry<NotesRoute.NotesList> {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(text = "Notes List Screen")
-            }
+        entry<NotesRoute.NotesList> { key ->
+            NotesListScreen(
+                userId = key.userId,
+                onNoteClick = { noteId ->
+                    backstack.add(NotesRoute.NoteDetail(noteId = noteId, userId = key.userId))
+                }
+            )
         }
 
         entry<NotesRoute.NoteDetail> { key ->
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(text = "Note Detail Screen: ${key.noteId}")
+                Text(text = "Note Detail Screen: ${key.noteId} (User: ${key.userId})")
             }
         }
     }

@@ -6,8 +6,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 sealed interface NotesRoute : NavKey {
     @Serializable
-    data object NotesList : NavKey
+    data class NotesList(val userId: String) : NavKey
 
     @Serializable
-    data class NoteDetail(val noteId: String? = null) : NavKey
+    data class NoteDetail(val noteId: String? = null, val userId: String) : NavKey
 }

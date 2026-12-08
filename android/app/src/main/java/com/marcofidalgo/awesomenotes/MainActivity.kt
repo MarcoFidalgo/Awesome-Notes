@@ -7,7 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import com.marcofidalgo.awesomenotes.navigation.NavigationRoot
-import com.marcofidalgo.awesomenotes.ui.theme.AwesomeNotesTheme
+import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
