@@ -1,10 +1,6 @@
 package com.marcofidalgo.awesomenotes.navigation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
@@ -15,6 +11,7 @@ import com.marcofidalgo.auth.navigation.AuthRoute
 import com.marcofidalgo.auth.ui.screens.LoginScreen
 import com.marcofidalgo.auth.ui.screens.RegisterScreen
 import com.marcofidalgo.notes.navigation.NotesRoute
+import com.marcofidalgo.notes.ui.screens.NoteDetailScreen
 import com.marcofidalgo.notes.ui.screens.NotesListScreen
 
 @Composable
@@ -56,10 +53,12 @@ fun NavigationRoot(
             )
         }
 
-        entry<NotesRoute.NoteDetail> { key ->
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(text = "Note Detail Screen: ${key.noteId} (User: ${key.userId})")
-            }
+        entry<NotesRoute.NoteDetail> {
+            NoteDetailScreen(
+                onBackClick = {
+                    backstack.removeLastOrNull()
+                }
+            )
         }
     }
 

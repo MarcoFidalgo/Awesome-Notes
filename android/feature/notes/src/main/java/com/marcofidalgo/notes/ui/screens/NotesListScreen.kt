@@ -34,7 +34,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.marcofidalgo.designsystem.UiState
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
 import com.marcofidalgo.network.data.remote.dto.NoteResponse
-import com.marcofidalgo.notes.ui.components.NoteItemCard
+import com.marcofidalgo.notes.ui.components.list.NoteItemCard
 import com.marcofidalgo.notes.viewmodel.NotesListViewModel
 
 @Composable

@@ -9,9 +9,9 @@
 #### Usage
 
 - Debugging the connection of the backend (postgreSQL - Incorrect setings)
-- Asked if it was viable to add a backend in a 7 day code challenge, working 8 hours a day :)
+- Asked if it was viable to add a backend in a 7 day code challenge, working 8 hours a day :) and an overview of the project
 - Unit Test - Generation or overview help
-
+- Generating Previews
 
 
 
