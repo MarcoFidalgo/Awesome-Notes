@@ -1,4 +1,4 @@
-package com.marcofidalgo.auth.ui.login
+package com.marcofidalgo.auth.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

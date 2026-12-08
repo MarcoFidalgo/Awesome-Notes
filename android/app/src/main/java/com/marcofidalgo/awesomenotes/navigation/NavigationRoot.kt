@@ -12,8 +12,8 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.marcofidalgo.auth.navigation.AuthRoute
-import com.marcofidalgo.auth.ui.login.LoginScreen
-import com.marcofidalgo.auth.ui.screens.register.RegisterScreen
+import com.marcofidalgo.auth.ui.screens.LoginScreen
+import com.marcofidalgo.auth.ui.screens.RegisterScreen
 import com.marcofidalgo.notes.navigation.NotesRoute
 import com.marcofidalgo.notes.ui.screens.NotesListScreen
 

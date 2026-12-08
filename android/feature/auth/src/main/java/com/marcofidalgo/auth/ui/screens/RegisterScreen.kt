@@ -1,4 +1,4 @@
-package com.marcofidalgo.auth.ui.screens.register
+package com.marcofidalgo.auth.ui.screens
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
@@ -28,6 +28,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.marcofidalgo.auth.viewmodel.RegisterViewModel
 import com.marcofidalgo.designsystem.UiState
 import com.marcofidalgo.designsystem.component.PasswordTextField
 import com.marcofidalgo.designsystem.component.PrimaryButton
