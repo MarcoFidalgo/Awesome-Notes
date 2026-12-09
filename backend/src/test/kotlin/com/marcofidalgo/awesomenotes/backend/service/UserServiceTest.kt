@@ -1,6 +1,8 @@
 package com.marcofidalgo.awesomenotes.backend.service
 
 import com.marcofidalgo.awesomenotes.backend.entity.User
+import com.marcofidalgo.awesomenotes.backend.exception.InvalidCredentialsException
+import com.marcofidalgo.awesomenotes.backend.exception.UsernameAlreadyExistsException
 import com.marcofidalgo.awesomenotes.backend.repository.UserRepository
 import io.mockk.every
 import io.mockk.mockk
@@ -68,7 +70,7 @@ class UserServiceTest {
         } returns true
 
         // Act & Assert
-        assertThrows<IllegalArgumentException> {
+        assertThrows<UsernameAlreadyExistsException> {
             userService.register(username, password)
         }
 
@@ -133,6 +135,70 @@ class UserServiceTest {
         verify(exactly = 1) {
             userRepository.findByUsername(username)
         }
+    }
 
+    @Test
+    fun `login should return user when credentials are valid`() {
+        // Arrange
+        val username = "marco"
+        val password = "password123"
+        val user = User(username = username, password = password)
+
+        every {
+            userRepository.findByUsername(username)
+        } returns user
+
+        // Act
+        val result = userService.login(username, password)
+
+        // Assert
+        assertEquals(user, result)
+
+        // Verify
+        verify(exactly = 1) {
+            userRepository.findByUsername(username)
+        }
+    }
+
+    @Test
+    fun `login should throw InvalidCredentialsException when password is incorrect`() {
+        // Arrange
+        val username = "marco"
+        val password = "wrongpassword"
+        val user = User(username = username, password = "password123")
+
+        every {
+            userRepository.findByUsername(username)
+        } returns user
+
+        // Act & Assert
+        assertThrows<InvalidCredentialsException> {
+            userService.login(username, password)
+        }
+
+        // Verify
+        verify(exactly = 1) {
+            userRepository.findByUsername(username)
+        }
+    }
+
+    @Test
+    fun `login should throw InvalidCredentialsException when username does not exist`() {
+        // Arrange
+        val username = "unknown"
+
+        every {
+            userRepository.findByUsername(username)
+        } returns null
+
+        // Act & Assert
+        assertThrows<InvalidCredentialsException> {
+            userService.login(username, "password123")
+        }
+
+        // Verify
+        verify(exactly = 1) {
+            userRepository.findByUsername(username)
+        }
     }
 }
