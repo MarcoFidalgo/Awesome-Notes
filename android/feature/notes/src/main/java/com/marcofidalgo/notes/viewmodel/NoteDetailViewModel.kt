@@ -5,6 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.marcofidalgo.network.data.remote.util.NetworkResult
 import com.marcofidalgo.network.data.repository.NoteRepository
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,7 +16,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class NoteDetailUiState(
     val title: String = "",
@@ -25,15 +27,21 @@ data class NoteDetailUiState(
     val saveError: String? = null
 )
 
-@HiltViewModel
-class NoteDetailViewModel @Inject constructor(
+@HiltViewModel(assistedFactory = NoteDetailViewModel.Factory::class)
+class NoteDetailViewModel @AssistedInject constructor(
+    @Assisted("userId") private val userId: String,
+    @Assisted("noteId") private val noteId: String?,
     private val noteRepository: NoteRepository,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
-    private val userId: String = checkNotNull(savedStateHandle["userId"]) { "UserId is required" }
-    private val noteId: String? =
-        savedStateHandle.get<String>("noteId")?.takeIf { it != "null" && it.isNotBlank() }
+    @AssistedFactory
+    interface Factory {
+        fun create(
+            @Assisted("userId") userId: String,
+            @Assisted("noteId") noteId: String?
+        ): NoteDetailViewModel
+    }
 
     var title: String
         get() = savedStateHandle[KEY_TITLE] ?: ""

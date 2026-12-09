@@ -38,8 +38,12 @@ import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 fun NoteDetailScreen(
+    userId: String,
+    noteId: String?,
     onBackClick: () -> Unit,
-    viewModel: NoteDetailViewModel = hiltViewModel()
+    viewModel: NoteDetailViewModel = hiltViewModel<NoteDetailViewModel, NoteDetailViewModel.Factory>(
+        creationCallback = { factory -> factory.create(userId, noteId) }
+    )
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 

@@ -53,8 +53,10 @@ fun NavigationRoot(
             )
         }
 
-        entry<NotesRoute.NoteDetail> {
+        entry<NotesRoute.NoteDetail> { key ->
             NoteDetailScreen(
+                userId = key.userId,
+                noteId = key.noteId,
                 onBackClick = {
                     backstack.removeLastOrNull()
                 }

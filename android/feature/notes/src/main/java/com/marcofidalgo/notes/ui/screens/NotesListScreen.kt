@@ -41,7 +41,9 @@ import com.marcofidalgo.notes.viewmodel.NotesListViewModel
 fun NotesListScreen(
     userId: String,
     onNoteClick: (noteId: String?) -> Unit,
-    viewModel: NotesListViewModel = hiltViewModel()
+    viewModel: NotesListViewModel = hiltViewModel<NotesListViewModel, NotesListViewModel.Factory>(
+        creationCallback = { factory -> factory.create(userId) }
+    )
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
