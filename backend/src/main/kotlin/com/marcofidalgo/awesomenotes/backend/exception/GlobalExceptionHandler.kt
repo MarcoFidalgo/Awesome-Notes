@@ -17,4 +17,24 @@ class GlobalExceptionHandler {
             .status(HttpStatus.NOT_FOUND)
             .body(mapOf("error" to (exception.message ?: "Note not found")))
     }
+
+    @ExceptionHandler(InvalidCredentialsException::class)
+    fun handleInvalidCredentials(
+        exception: InvalidCredentialsException
+    ): ResponseEntity<Map<String, String>> {
+
+        return ResponseEntity
+            .status(HttpStatus.UNAUTHORIZED)
+            .body(mapOf("error" to (exception.message ?: "Invalid Credentials")))
+    }
+
+    @ExceptionHandler(UsernameAlreadyExistsException::class)
+    fun handleUsernameAlreadyExists(
+        exception: UsernameAlreadyExistsException
+    ): ResponseEntity<Map<String, String>> {
+
+        return ResponseEntity
+            .status(HttpStatus.CONFLICT)
+            .body(mapOf("error" to (exception.message ?: "Username already exists")))
+    }
 }
