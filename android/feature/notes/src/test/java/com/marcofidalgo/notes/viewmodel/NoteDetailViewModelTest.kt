@@ -86,6 +86,10 @@ class NoteDetailViewModelTest {
 
         // Assert
         assertFalse(viewModel.uiState.value.isSaving)
+        assertEquals("", viewModel.uiState.value.title)
+        assertEquals("", viewModel.uiState.value.content)
+        assertFalse(viewModel.uiState.value.useCurrentLocation)
+        assertEquals(null, savedStateHandle.get<String>("title"))
     }
 
     @Test

@@ -204,7 +204,17 @@ class NoteDetailViewModel @AssistedInject constructor(
 
             when (result) {
                 is NetworkResult.Success -> {
-                    _uiState.update { it.copy(isSaving = false) }
+                    clearSavedState()
+                    _uiState.update {
+                        NoteDetailUiState(
+                            title = "",
+                            content = "",
+                            useCurrentLocation = false,
+                            latitude = null,
+                            longitude = null,
+                            isSaving = false
+                        )
+                    }
                     _effect.send(UiEffect.NavigateBack)
                 }
 
@@ -229,6 +239,12 @@ class NoteDetailViewModel @AssistedInject constructor(
                 is NetworkResult.Loading -> {}
             }
         }
+    }
+
+    private fun clearSavedState() {
+        savedStateHandle.remove<String>(KEY_TITLE)
+        savedStateHandle.remove<String>(KEY_CONTENT)
+        savedStateHandle.remove<Boolean>(KEY_LOCATION)
     }
 
     private companion object {
