@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -33,6 +34,7 @@ import com.marcofidalgo.designsystem.UiState
 import com.marcofidalgo.designsystem.component.PasswordTextField
 import com.marcofidalgo.designsystem.component.PrimaryButton
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
+import com.marcofidalgo.localisation.R as LR
 import com.marcofidalgo.network.data.remote.dto.UserResponse
 
 @Composable
@@ -88,7 +90,7 @@ fun RegisterContent(
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = "Create Account",
+                text = stringResource(LR.string.create_account),
                 style = MaterialTheme.typography.headlineLarge,
                 color = MaterialTheme.colorScheme.primary
             )
@@ -96,7 +98,7 @@ fun RegisterContent(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Sign up to start organizing your notes",
+                text = stringResource(LR.string.register_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -106,7 +108,7 @@ fun RegisterContent(
             OutlinedTextField(
                 value = username,
                 onValueChange = onUsernameChange,
-                label = { Text("Username") },
+                label = { Text(stringResource(LR.string.username)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(
@@ -120,7 +122,7 @@ fun RegisterContent(
             PasswordTextField(
                 value = password,
                 onValueChange = onPasswordChange,
-                label = "Password (min 8 chars)",
+                label = stringResource(LR.string.password_min_chars),
                 imeAction = ImeAction.Done
             )
 
@@ -136,7 +138,7 @@ fun RegisterContent(
             Spacer(modifier = Modifier.height(24.dp))
 
             PrimaryButton(
-                text = "Register",
+                text = stringResource(LR.string.register),
                 onClick = onRegisterClick,
                 isLoading = uiState is UiState.Loading
             )
@@ -144,7 +146,7 @@ fun RegisterContent(
             Spacer(modifier = Modifier.height(16.dp))
 
             TextButton(onClick = onNavigateToLogin) {
-                Text("Already have an account? Sign In")
+                Text(stringResource(LR.string.has_account_prompt))
             }
         }
     }

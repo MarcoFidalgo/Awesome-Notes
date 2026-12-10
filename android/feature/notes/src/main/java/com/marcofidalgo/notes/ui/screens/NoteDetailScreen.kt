@@ -24,6 +24,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -31,6 +32,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.marcofidalgo.designsystem.component.PrimaryButton
 import com.marcofidalgo.designsystem.components.AwesomeTextField
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
+import com.marcofidalgo.localisation.R as LR
 import com.marcofidalgo.notes.ui.components.details.UseGpsLocationRow
 import com.marcofidalgo.notes.viewmodel.NoteDetailUiState
 import com.marcofidalgo.notes.viewmodel.NoteDetailViewModel
@@ -86,12 +88,12 @@ fun NoteDetailContent(
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text(if (isEditing) "Edit Note" else "New Note") },
+                    title = { Text(stringResource(if (isEditing) LR.string.edit_note else LR.string.new_note)) },
                     navigationIcon = {
                         IconButton(onClick = onBackClick) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back"
+                                contentDescription = stringResource(LR.string.back)
                             )
                         }
                     }
@@ -116,7 +118,7 @@ fun NoteDetailContent(
                         AwesomeTextField(
                             value = uiState.title,
                             onValueChange = onTitleChange,
-                            label = "Title",
+                            label = stringResource(LR.string.title),
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -126,7 +128,7 @@ fun NoteDetailContent(
                         AwesomeTextField(
                             value = uiState.content,
                             onValueChange = onContentChange,
-                            label = "Content",
+                            label = stringResource(LR.string.content),
                             singleLine = false,
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -153,7 +155,7 @@ fun NoteDetailContent(
                         Spacer(modifier = Modifier.height(24.dp))
 
                         PrimaryButton(
-                            text = "Save Note",
+                            text = stringResource(LR.string.save_note),
                             onClick = onSaveClick,
                             isLoading = uiState.isSaving
                         )

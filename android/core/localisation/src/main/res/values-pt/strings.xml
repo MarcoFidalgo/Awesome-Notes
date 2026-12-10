@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Notas Incríveis</string>
+
+    <!-- Auth -->
+    <string name="welcome_back">Bem-vindo de volta</string>
+    <string name="sign_in_subtitle">Inicie sessão para aceder às suas notas</string>
+    <string name="username">Username</string>
+    <string name="password">Palavra-passe</string>
+    <string name="sign_in">Entrar</string>
+    <string name="no_account_prompt">Não tem conta? Registar</string>
+    <string name="create_account">Criar Conta</string>
+    <string name="register_subtitle">Registe-se para organizar as suas notas</string>
+    <string name="password_min_chars">Palavra-passe (mín. 8 caracteres)</string>
+    <string name="register">Registar</string>
+    <string name="has_account_prompt">Já tem conta? Entrar</string>
+    <string name="hide_password">Ocultar palavra-passe</string>
+    <string name="show_password">Mostrar palavra-passe</string>
+
+    <!-- Notes List -->
+    <string name="my_notes">As Minhas Notas</string>
+    <string name="no_notes_yet">Ainda não há notas</string>
+    <string name="no_notes_subtitle">Toque no botão + abaixo para criar a sua primeira nota.</string>
+    <string name="retry">Tentar novamente</string>
+    <string name="add_note">Adicionar Nota</string>
+    <string name="delete_note">Eliminar Nota</string>
+
+    <!-- Note Detail -->
+    <string name="edit_note">Editar Nota</string>
+    <string name="new_note">Nova Nota</string>
+    <string name="title">Título</string>
+    <string name="content">Conteúdo</string>
+    <string name="use_gps_location">Usar localização GPS atual</string>
+    <string name="save_note">Guardar Nota</string>
+    <string name="back">Voltar</string>
+</resources>

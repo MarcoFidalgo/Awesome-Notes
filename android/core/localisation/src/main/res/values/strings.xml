@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">AwesomeNotes</string>
+
+    <!-- Auth -->
+    <string name="welcome_back">Welcome Back</string>
+    <string name="sign_in_subtitle">Sign in to access your notes</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="sign_in">Sign In</string>
+    <string name="no_account_prompt">Don\'t have an account? Register</string>
+    <string name="create_account">Create Account</string>
+    <string name="register_subtitle">Sign up to start organizing your notes</string>
+    <string name="password_min_chars">Password (min 8 chars)</string>
+    <string name="register">Register</string>
+    <string name="has_account_prompt">Already have an account? Sign In</string>
+    <string name="hide_password">Hide password</string>
+    <string name="show_password">Show password</string>
+
+    <!-- Notes List -->
+    <string name="my_notes">My Notes</string>
+    <string name="no_notes_yet">No notes yet</string>
+    <string name="no_notes_subtitle">Tap the + button below to create your first note.</string>
+    <string name="retry">Retry</string>
+    <string name="add_note">Add Note</string>
+    <string name="delete_note">Delete Note</string>
+
+    <!-- Note Detail -->
+    <string name="edit_note">Edit Note</string>
+    <string name="new_note">New Note</string>
+    <string name="title">Title</string>
+    <string name="content">Content</string>
+    <string name="use_gps_location">Use current GPS location</string>
+    <string name="save_note">Save Note</string>
+    <string name="back">Back</string>
+</resources>

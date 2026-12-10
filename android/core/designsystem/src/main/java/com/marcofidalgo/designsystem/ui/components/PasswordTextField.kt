@@ -15,10 +15,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import com.marcofidalgo.localisation.R as LR
 
 @Composable
 fun PasswordTextField(
@@ -41,7 +43,7 @@ fun PasswordTextField(
             IconButton(onClick = { isPasswordVisible = !isPasswordVisible }) {
                 Icon(
                     imageVector = if (isPasswordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                    contentDescription = if (isPasswordVisible) "Hide password" else "Show password"
+                    contentDescription = if (isPasswordVisible) stringResource(LR.string.hide_password) else stringResource(LR.string.show_password)
                 )
             }
         },

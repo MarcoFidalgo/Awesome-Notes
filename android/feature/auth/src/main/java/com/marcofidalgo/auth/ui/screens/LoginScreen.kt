@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -40,6 +41,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.marcofidalgo.auth.viewmodel.LoginViewModel
 import com.marcofidalgo.designsystem.UiState
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
+import com.marcofidalgo.localisation.R as LR
 import com.marcofidalgo.network.data.remote.dto.UserResponse
 
 @Composable
@@ -97,7 +99,7 @@ fun LoginContent(
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = "Welcome Back",
+                text = stringResource(LR.string.welcome_back),
                 style = MaterialTheme.typography.headlineLarge,
                 color = MaterialTheme.colorScheme.primary
             )
@@ -105,7 +107,7 @@ fun LoginContent(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Sign in to access your notes",
+                text = stringResource(LR.string.sign_in_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -115,7 +117,7 @@ fun LoginContent(
             OutlinedTextField(
                 value = username,
                 onValueChange = onUsernameChange,
-                label = { Text("Username") },
+                label = { Text(stringResource(LR.string.username)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(
@@ -129,7 +131,7 @@ fun LoginContent(
             OutlinedTextField(
                 value = password,
                 onValueChange = onPasswordChange,
-                label = { Text("Password") },
+                label = { Text(stringResource(LR.string.password)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
                 visualTransformation = if (isPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
@@ -137,7 +139,7 @@ fun LoginContent(
                     IconButton(onClick = { isPasswordVisible = !isPasswordVisible }) {
                         Icon(
                             imageVector = if (isPasswordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                            contentDescription = if (isPasswordVisible) "Hide password" else "Show password"
+                            contentDescription = if (isPasswordVisible) stringResource(LR.string.hide_password) else stringResource(LR.string.show_password)
                         )
                     }
                 },
@@ -171,14 +173,14 @@ fun LoginContent(
                         strokeWidth = 2.dp
                     )
                 } else {
-                    Text("Sign In")
+                    Text(stringResource(LR.string.sign_in))
                 }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
 
             TextButton(onClick = onNavigateToRegister) {
-                Text("Don't have an account? Register")
+                Text(stringResource(LR.string.no_account_prompt))
             }
         }
     }
