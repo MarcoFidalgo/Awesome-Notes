@@ -1,6 +1,10 @@
 package com.marcofidalgo.notes.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.content.res.Configuration
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -24,9 +28,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.marcofidalgo.designsystem.UiText
@@ -49,7 +55,14 @@ fun NoteDetailScreen(
         creationCallback = { factory -> factory.create(userId, noteId) }
     )
 ) {
+    val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        viewModel.onPermissionResult(isGranted)
+    }
 
     LaunchedEffect(Unit) {
         viewModel.effect.collectLatest { effect ->
@@ -65,7 +78,22 @@ fun NoteDetailScreen(
         uiState = uiState,
         onTitleChange = { viewModel.onTitleChanged(it) },
         onContentChange = { viewModel.onContentChanged(it) },
-        onUseCurrentLocationChange = { viewModel.onLocationToggled(it) },
+        onUseCurrentLocationChange = { checked ->
+            if (checked) {
+                val hasPermission = ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.ACCESS_FINE_LOCATION
+                ) == PackageManager.PERMISSION_GRANTED
+
+                if (hasPermission) {
+                    viewModel.onLocationToggled(enabled = true, hasPermission = true)
+                } else {
+                    permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+                }
+            } else {
+                viewModel.onLocationToggled(enabled = false, hasPermission = false)
+            }
+        },
         onSaveClick = { viewModel.saveNote() },
         onBackClick = onBackClick
     )

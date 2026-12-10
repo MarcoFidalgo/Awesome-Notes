@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.marcofidalgo.designsystem.UiText
 import com.marcofidalgo.network.data.remote.util.NetworkResult
 import com.marcofidalgo.network.data.repository.NoteRepository
+import com.marcofidalgo.notes.domain.location.LocationTracker
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -23,6 +24,8 @@ data class NoteDetailUiState(
     val title: String = "",
     val content: String = "",
     val useCurrentLocation: Boolean = false,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
     val isLoading: Boolean = false,
     val isSaving: Boolean = false,
     val loadError: UiText? = null,
@@ -33,6 +36,7 @@ data class NoteDetailUiState(
 class NoteDetailViewModel @AssistedInject constructor(
     @Assisted("userId") private val userId: String,
     @Assisted("noteId") private val noteId: String?,
+    private val locationTracker: LocationTracker,
     private val noteRepository: NoteRepository,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -88,6 +92,8 @@ class NoteDetailViewModel @AssistedInject constructor(
                             title = note.title,
                             content = loadedContent,
                             useCurrentLocation = hasLocation,
+                            latitude = note.latitude,
+                            longitude = note.longitude,
                             isLoading = false
                         )
                     }
@@ -126,9 +132,40 @@ class NoteDetailViewModel @AssistedInject constructor(
         _uiState.update { it.copy(content = value) }
     }
 
-    fun onLocationToggled(enabled: Boolean) {
+    fun onLocationToggled(enabled: Boolean, hasPermission: Boolean) {
+        if (enabled) {
+            if (hasPermission) {
+                fetchAndSetLocation()
+            }
+        } else {
+            setLocation(false, null, null)
+        }
+    }
+
+    fun onPermissionResult(isGranted: Boolean) {
+        if (isGranted) {
+            fetchAndSetLocation()
+        } else {
+            setLocation(false, null, null)
+        }
+    }
+
+    private fun fetchAndSetLocation() {
+        viewModelScope.launch {
+            val coordinates = locationTracker.getCurrentLocation()
+            setLocation(true, coordinates?.first, coordinates?.second)
+        }
+    }
+
+    private fun setLocation(enabled: Boolean, lat: Double?, lon: Double?) {
         savedStateHandle[KEY_LOCATION] = enabled
-        _uiState.update { it.copy(useCurrentLocation = enabled) }
+        _uiState.update {
+            it.copy(
+                useCurrentLocation = enabled,
+                latitude = if (enabled) lat else null,
+                longitude = if (enabled) lon else null
+            )
+        }
     }
 
     fun saveNote() {
@@ -143,8 +180,8 @@ class NoteDetailViewModel @AssistedInject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isSaving = true, saveError = null) }
 
-            val latitude = if (state.useCurrentLocation) 38.7167 else null
-            val longitude = if (state.useCurrentLocation) -9.1333 else null
+            val latitude = if (state.useCurrentLocation) state.latitude else null
+            val longitude = if (state.useCurrentLocation) state.longitude else null
 
             val result = if (noteId != null) {
                 noteRepository.updateNote(

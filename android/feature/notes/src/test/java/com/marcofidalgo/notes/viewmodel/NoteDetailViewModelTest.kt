@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.marcofidalgo.network.data.remote.dto.NoteResponse
 import com.marcofidalgo.network.data.remote.util.NetworkResult
 import com.marcofidalgo.network.data.repository.NoteRepository
+import com.marcofidalgo.notes.domain.location.LocationTracker
 import io.mockk.coEvery
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +25,7 @@ class NoteDetailViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private val noteRepository: NoteRepository = mockk()
+    private val locationTracker: LocationTracker = mockk(relaxed = true)
 
     @Before
     fun setup() {
@@ -39,7 +41,7 @@ class NoteDetailViewModelTest {
     fun `title change updates ui state`() = runTest {
         // Arrange
         val savedStateHandle = SavedStateHandle()
-        val viewModel = NoteDetailViewModel("user-123", null, noteRepository, savedStateHandle)
+        val viewModel = NoteDetailViewModel("user-123", null, locationTracker, noteRepository, savedStateHandle)
 
         // Act
         viewModel.onTitleChanged("My New Note")
@@ -52,7 +54,7 @@ class NoteDetailViewModelTest {
     fun `saveNote with blank title sets save error`() = runTest {
         // Arrange
         val savedStateHandle = SavedStateHandle()
-        val viewModel = NoteDetailViewModel("user-123", null, noteRepository, savedStateHandle)
+        val viewModel = NoteDetailViewModel("user-123", null, locationTracker, noteRepository, savedStateHandle)
 
         // Act
         viewModel.onTitleChanged("")
@@ -66,7 +68,7 @@ class NoteDetailViewModelTest {
     fun `saveNote with valid title succeeds`() = runTest {
         // Arrange
         val savedStateHandle = SavedStateHandle()
-        val viewModel = NoteDetailViewModel("user-123", null, noteRepository, savedStateHandle)
+        val viewModel = NoteDetailViewModel("user-123", null, locationTracker, noteRepository, savedStateHandle)
         val createdNote = NoteResponse(
             id = "new-note-1",
             title = "Valid Title",
@@ -84,5 +86,54 @@ class NoteDetailViewModelTest {
 
         // Assert
         assertFalse(viewModel.uiState.value.isSaving)
+    }
+
+    @Test
+    fun `onLocationToggled with permission fetches location and updates ui state`() = runTest {
+        // Arrange
+        val savedStateHandle = SavedStateHandle()
+        coEvery { locationTracker.getCurrentLocation() } returns Pair(38.7167, -9.1333)
+        val viewModel = NoteDetailViewModel("user-123", null, locationTracker, noteRepository, savedStateHandle)
+
+        // Act
+        viewModel.onLocationToggled(enabled = true, hasPermission = true)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Assert
+        assertTrue(viewModel.uiState.value.useCurrentLocation)
+        assertEquals(38.7167, viewModel.uiState.value.latitude)
+        assertEquals(-9.1333, viewModel.uiState.value.longitude)
+    }
+
+    @Test
+    fun `onLocationToggled disabled clears location in ui state`() = runTest {
+        // Arrange
+        val savedStateHandle = SavedStateHandle()
+        val viewModel = NoteDetailViewModel("user-123", null, locationTracker, noteRepository, savedStateHandle)
+
+        // Act
+        viewModel.onLocationToggled(enabled = false, hasPermission = false)
+
+        // Assert
+        assertFalse(viewModel.uiState.value.useCurrentLocation)
+        assertEquals(null, viewModel.uiState.value.latitude)
+        assertEquals(null, viewModel.uiState.value.longitude)
+    }
+
+    @Test
+    fun `onPermissionResult granted fetches location and updates ui state`() = runTest {
+        // Arrange
+        val savedStateHandle = SavedStateHandle()
+        coEvery { locationTracker.getCurrentLocation() } returns Pair(38.7167, -9.1333)
+        val viewModel = NoteDetailViewModel("user-123", null, locationTracker, noteRepository, savedStateHandle)
+
+        // Act
+        viewModel.onPermissionResult(isGranted = true)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Assert
+        assertTrue(viewModel.uiState.value.useCurrentLocation)
+        assertEquals(38.7167, viewModel.uiState.value.latitude)
+        assertEquals(-9.1333, viewModel.uiState.value.longitude)
     }
 }
