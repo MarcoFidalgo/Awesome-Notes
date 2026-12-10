@@ -1,6 +1,8 @@
-package com.marcofidalgo.designsystem.component
+package com.marcofidalgo.designsystem.ui.components
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
@@ -20,6 +22,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
 import com.marcofidalgo.localisation.R as LR
 
 @Composable
@@ -52,4 +57,14 @@ fun PasswordTextField(
             imeAction = imeAction
         )
     )
+}
+
+@Preview(name = "PasswordTextField", showBackground = true)
+@Composable
+private fun PasswordTextFieldPreview() {
+    AwesomeNotesTheme {
+        Box(modifier = Modifier.padding(16.dp)) {
+            PasswordTextField(value = "secret123", onValueChange = {})
+        }
+    }
 }

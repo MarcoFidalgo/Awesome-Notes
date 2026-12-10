@@ -31,8 +31,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.marcofidalgo.auth.viewmodel.RegisterViewModel
 import com.marcofidalgo.designsystem.UiState
-import com.marcofidalgo.designsystem.component.PasswordTextField
-import com.marcofidalgo.designsystem.component.PrimaryButton
+import com.marcofidalgo.designsystem.ui.components.PasswordTextField
+import com.marcofidalgo.designsystem.ui.components.PrimaryButton
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
 import com.marcofidalgo.localisation.R as LR
 import com.marcofidalgo.network.data.remote.dto.UserResponse

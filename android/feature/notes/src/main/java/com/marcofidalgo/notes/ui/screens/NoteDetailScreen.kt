@@ -29,8 +29,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.marcofidalgo.designsystem.component.PrimaryButton
-import com.marcofidalgo.designsystem.components.AwesomeTextField
+import com.marcofidalgo.designsystem.ui.components.AwesomeTextField
+import com.marcofidalgo.designsystem.ui.components.PrimaryButton
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
 import com.marcofidalgo.localisation.R as LR
 import com.marcofidalgo.notes.ui.components.details.UseGpsLocationRow
