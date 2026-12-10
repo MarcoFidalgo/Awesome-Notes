@@ -4,20 +4,22 @@ import com.marcofidalgo.awesomenotes.backend.entity.User
 import com.marcofidalgo.awesomenotes.backend.exception.InvalidCredentialsException
 import com.marcofidalgo.awesomenotes.backend.exception.UsernameAlreadyExistsException
 import com.marcofidalgo.awesomenotes.backend.repository.UserRepository
+import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
 
 @Service
 class UserService(
-    private val userRepository: UserRepository
+    private val userRepository: UserRepository,
+    private val passwordEncoder: PasswordEncoder
 ) {
-    fun register(username: String, password: String): User { //TODO Hash BCrypt mayb?
+    fun register(username: String, password: String): User {
         if (userRepository.existsByUsername(username)) {
             throw UsernameAlreadyExistsException("Username already exists")
         }
 
         val user = User(
             username = username,
-            password = password
+            password = passwordEncoder.encode(password) ?: throw IllegalStateException("Password encoding failed")
         )
 
         return userRepository.save(user)
@@ -26,8 +28,8 @@ class UserService(
     fun login(username: String, password: String): User {
         val user = userRepository.findByUsername(username) ?: throw InvalidCredentialsException("Invalid Credentials")
 
-        if (password != user.password) {
-            throw InvalidCredentialsException("Invalid credentials")
+        if (!passwordEncoder.matches(password, user.password)) {
+            throw InvalidCredentialsException("Invalid Credentials")
         }
         return user
     }

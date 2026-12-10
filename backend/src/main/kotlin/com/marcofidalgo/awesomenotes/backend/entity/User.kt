@@ -16,7 +16,7 @@ class User(
     var username: String,
 
     @Column(nullable = false, length = 255)
-    var password: String, // TODO HASH
+    var password: String,
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
