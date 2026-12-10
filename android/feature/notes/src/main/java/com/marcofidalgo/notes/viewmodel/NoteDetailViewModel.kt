@@ -3,6 +3,7 @@ package com.marcofidalgo.notes.viewmodel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.marcofidalgo.designsystem.UiText
 import com.marcofidalgo.network.data.remote.util.NetworkResult
 import com.marcofidalgo.network.data.repository.NoteRepository
 import dagger.assisted.Assisted
@@ -16,6 +17,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.marcofidalgo.localisation.R as LR
 
 data class NoteDetailUiState(
     val title: String = "",
@@ -23,8 +25,8 @@ data class NoteDetailUiState(
     val useCurrentLocation: Boolean = false,
     val isLoading: Boolean = false,
     val isSaving: Boolean = false,
-    val loadError: String? = null,
-    val saveError: String? = null
+    val loadError: UiText? = null,
+    val saveError: UiText? = null
 )
 
 @HiltViewModel(assistedFactory = NoteDetailViewModel.Factory::class)
@@ -42,24 +44,6 @@ class NoteDetailViewModel @AssistedInject constructor(
             @Assisted("noteId") noteId: String?
         ): NoteDetailViewModel
     }
-
-    var title: String
-        get() = savedStateHandle[KEY_TITLE] ?: ""
-        set(value) {
-            savedStateHandle[KEY_TITLE] = value
-        }
-
-    var content: String
-        get() = savedStateHandle[KEY_CONTENT] ?: ""
-        set(value) {
-            savedStateHandle[KEY_CONTENT] = value
-        }
-
-    var useCurrentLocation: Boolean
-        get() = savedStateHandle[KEY_LOCATION] ?: false
-        set(value) {
-            savedStateHandle[KEY_LOCATION] = value
-        }
 
     private val _uiState = MutableStateFlow(
         NoteDetailUiState(
@@ -113,7 +97,7 @@ class NoteDetailViewModel @AssistedInject constructor(
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            loadError = result.message ?: "Failed to load note"
+                            loadError = UiText.Resource(LR.string.failed_load_note)
                         )
                     }
                 }
@@ -122,7 +106,7 @@ class NoteDetailViewModel @AssistedInject constructor(
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            loadError = result.throwable.localizedMessage ?: "Network error"
+                            loadError = UiText.Resource(LR.string.exception_network_connection_failed)
                         )
                     }
                 }
@@ -152,7 +136,7 @@ class NoteDetailViewModel @AssistedInject constructor(
         if (state.isSaving) return
 
         if (state.title.isBlank()) {
-            _uiState.update { it.copy(saveError = "Title cannot be blank") }
+            _uiState.update { it.copy(saveError = UiText.Resource(LR.string.title_cannot_be_blank)) }
             return
         }
 
@@ -191,7 +175,7 @@ class NoteDetailViewModel @AssistedInject constructor(
                     _uiState.update {
                         it.copy(
                             isSaving = false,
-                            saveError = result.message ?: "Failed to save note"
+                            saveError = UiText.Resource(LR.string.failed_save_note)
                         )
                     }
                 }
@@ -200,7 +184,7 @@ class NoteDetailViewModel @AssistedInject constructor(
                     _uiState.update {
                         it.copy(
                             isSaving = false,
-                            saveError = result.throwable.localizedMessage ?: "Network error"
+                            saveError = UiText.Resource(LR.string.exception_network_connection_failed)
                         )
                     }
                 }

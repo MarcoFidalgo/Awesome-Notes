@@ -40,9 +40,11 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.marcofidalgo.auth.viewmodel.LoginViewModel
 import com.marcofidalgo.designsystem.UiState
+import com.marcofidalgo.designsystem.UiText
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
-import com.marcofidalgo.localisation.R as LR
+import com.marcofidalgo.designsystem.ui.components.ErrorMessage
 import com.marcofidalgo.network.data.remote.dto.UserResponse
+import com.marcofidalgo.localisation.R as LR
 
 @Composable
 fun LoginScreen(
@@ -139,7 +141,9 @@ fun LoginContent(
                     IconButton(onClick = { isPasswordVisible = !isPasswordVisible }) {
                         Icon(
                             imageVector = if (isPasswordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                            contentDescription = if (isPasswordVisible) stringResource(LR.string.hide_password) else stringResource(LR.string.show_password)
+                            contentDescription = if (isPasswordVisible) stringResource(LR.string.hide_password) else stringResource(
+                                LR.string.show_password
+                            )
                         )
                     }
                 },
@@ -151,10 +155,8 @@ fun LoginContent(
 
             if (uiState is UiState.Error) {
                 Spacer(modifier = Modifier.height(12.dp))
-                Text(
-                    text = uiState.message,
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodySmall
+                ErrorMessage(
+                    message = uiState.message.asString()
                 )
             }
 
@@ -245,7 +247,7 @@ private fun LoginContentErrorPreview() {
         LoginContent(
             username = "marco",
             password = "password123",
-            uiState = UiState.Error("Invalid username or password"),
+            uiState = UiState.Error(UiText.Resource(LR.string.auth_invalid_username_password)),
             onUsernameChange = {},
             onPasswordChange = {},
             onLoginClick = {},

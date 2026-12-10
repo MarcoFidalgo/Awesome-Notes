@@ -11,6 +11,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -23,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -30,12 +34,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.marcofidalgo.auth.viewmodel.RegisterViewModel
+import com.marcofidalgo.designsystem.UiEffect
 import com.marcofidalgo.designsystem.UiState
+import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
+import com.marcofidalgo.designsystem.ui.components.ErrorMessage
 import com.marcofidalgo.designsystem.ui.components.PasswordTextField
 import com.marcofidalgo.designsystem.ui.components.PrimaryButton
-import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
-import com.marcofidalgo.localisation.R as LR
 import com.marcofidalgo.network.data.remote.dto.UserResponse
+import kotlinx.coroutines.flow.collectLatest
+import com.marcofidalgo.localisation.R as LR
 
 @Composable
 fun RegisterScreen(
@@ -43,10 +50,22 @@ fun RegisterScreen(
     onRegisterSuccess: (userId: String) -> Unit,
     viewModel: RegisterViewModel = hiltViewModel()
 ) {
+    val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
 
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+
+    LaunchedEffect(Unit) {
+        viewModel.effect.collectLatest { effect ->
+            when (effect) {
+                is UiEffect.ShowSnackbar -> {
+                    snackbarHostState.showSnackbar(effect.message.asString(context))
+                }
+            }
+        }
+    }
 
     LaunchedEffect(uiState) {
         if (uiState is UiState.Success) {
@@ -60,6 +79,7 @@ fun RegisterScreen(
         username = username,
         password = password,
         uiState = uiState,
+        snackbarHostState = snackbarHostState,
         onUsernameChange = { username = it },
         onPasswordChange = { password = it },
         onRegisterClick = { viewModel.register(username, password) },
@@ -72,6 +92,7 @@ fun RegisterContent(
     username: String,
     password: String,
     uiState: UiState<UserResponse>?,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     onUsernameChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
     onRegisterClick: () -> Unit,
@@ -82,71 +103,74 @@ fun RegisterContent(
         modifier = modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = stringResource(LR.string.create_account),
-                style = MaterialTheme.typography.headlineLarge,
-                color = MaterialTheme.colorScheme.primary
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = stringResource(LR.string.register_subtitle),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            OutlinedTextField(
-                value = username,
-                onValueChange = onUsernameChange,
-                label = { Text(stringResource(LR.string.username)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Text,
-                    imeAction = ImeAction.Next
-                )
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            PasswordTextField(
-                value = password,
-                onValueChange = onPasswordChange,
-                label = stringResource(LR.string.password_min_chars),
-                imeAction = ImeAction.Done
-            )
-
-            if (uiState is UiState.Error) {
-                Spacer(modifier = Modifier.height(12.dp))
+        Scaffold(
+            snackbarHost = { SnackbarHost(snackbarHostState) }
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
                 Text(
-                    text = uiState.message,
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodySmall
+                    text = stringResource(LR.string.create_account),
+                    style = MaterialTheme.typography.headlineLarge,
+                    color = MaterialTheme.colorScheme.primary
                 )
-            }
 
-            Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-            PrimaryButton(
-                text = stringResource(LR.string.register),
-                onClick = onRegisterClick,
-                isLoading = uiState is UiState.Loading
-            )
+                Text(
+                    text = stringResource(LR.string.register_subtitle),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
 
-            Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(32.dp))
 
-            TextButton(onClick = onNavigateToLogin) {
-                Text(stringResource(LR.string.has_account_prompt))
+                OutlinedTextField(
+                    value = username,
+                    onValueChange = onUsernameChange,
+                    label = { Text(stringResource(LR.string.username)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Text,
+                        imeAction = ImeAction.Next
+                    )
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                PasswordTextField(
+                    value = password,
+                    onValueChange = onPasswordChange,
+                    label = stringResource(LR.string.password_min_chars),
+                    imeAction = ImeAction.Done
+                )
+
+                if (uiState is UiState.Error) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    ErrorMessage(
+                        message = uiState.message
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                PrimaryButton(
+                    text = stringResource(LR.string.register),
+                    onClick = onRegisterClick,
+                    isLoading = uiState is UiState.Loading
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                TextButton(onClick = onNavigateToLogin) {
+                    Text(stringResource(LR.string.has_account_prompt))
+                }
             }
         }
     }

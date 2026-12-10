@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name" translatable="false">AwesomeNotes</string>
 
     <!-- Auth -->
     <string name="welcome_back">Bem-vindo de volta</string>
     <string name="sign_in_subtitle">Inicie sessão para aceder às suas notas</string>
-    <string name="username">Username</string>
+    <string name="username">Nome de utilizador</string>
     <string name="password">Palavra-passe</string>
     <string name="sign_in">Entrar</string>
     <string name="no_account_prompt">Não tem conta? Registar</string>
@@ -15,6 +16,19 @@
     <string name="has_account_prompt">Já tem conta? Entrar</string>
     <string name="hide_password">Ocultar palavra-passe</string>
     <string name="show_password">Mostrar palavra-passe</string>
+    <string name="auth_password_min_chars">A palavra-passe deve ter pelo menos 8 caracteres</string>
+    <string name="auth_empty_username_password">O nome de utilizador e a palavra-passe não podem estar vazios</string>
+    <string name="auth_invalid_username_password">Nome de utilizador ou palavra-passe inválidos</string>
+    <string name="auth_authentication_failed">Falha na autenticação</string>
+
+    <!-- Registration -->
+    <string name="registration_failed">Falha no registo</string>
+    <string name="registration_success">Conta criada com sucesso</string>
+
+    <!-- Exceptions -->
+    <string name="exception_network_connection_failed">Falha na ligação à rede</string>
+    <string name="exception_unexpected_error">Erro inesperado</string>
+
 
     <!-- Notes List -->
     <string name="my_notes">As Minhas Notas</string>
@@ -24,6 +38,10 @@
     <string name="add_note">Adicionar Nota</string>
     <string name="delete_note">Eliminar Nota</string>
 
+    <string name="failed_load_notes">Falha ao carregar as notas</string>
+    <string name="failed_delete_note">Falha ao eliminar a nota</string>
+    <string name="success_delete_note">Nota eliminada com sucesso</string>
+
     <!-- Note Detail -->
     <string name="edit_note">Editar Nota</string>
     <string name="new_note">Nova Nota</string>
@@ -32,4 +50,8 @@
     <string name="use_gps_location">Usar localização GPS atual</string>
     <string name="save_note">Guardar Nota</string>
     <string name="back">Voltar</string>
+    <string name="title_cannot_be_blank">O título não pode estar em branco</string>
+
+    <string name="failed_load_note">Falha ao carregar a nota</string>
+    <string name="failed_save_note">Falha ao guardar a nota</string>
 </resources>

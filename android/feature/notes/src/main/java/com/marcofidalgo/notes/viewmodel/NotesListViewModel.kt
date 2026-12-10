@@ -2,7 +2,9 @@ package com.marcofidalgo.notes.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.marcofidalgo.designsystem.UiEffect
 import com.marcofidalgo.designsystem.UiState
+import com.marcofidalgo.designsystem.UiText
 import com.marcofidalgo.network.data.remote.dto.NoteResponse
 import com.marcofidalgo.network.data.remote.util.NetworkResult
 import com.marcofidalgo.network.data.repository.NoteRepository
@@ -10,10 +12,13 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import com.marcofidalgo.localisation.R as LR
 
 @HiltViewModel(assistedFactory = NotesListViewModel.Factory::class)
 class NotesListViewModel @AssistedInject constructor(
@@ -28,6 +33,9 @@ class NotesListViewModel @AssistedInject constructor(
 
     private val _uiState = MutableStateFlow<UiState<List<NoteResponse>>>(UiState.Loading)
     val uiState: StateFlow<UiState<List<NoteResponse>>> = _uiState.asStateFlow()
+
+    private val _effect = Channel<UiEffect>(Channel.BUFFERED)
+    val effect = _effect.receiveAsFlow()
 
     init {
         loadNotes()
@@ -47,17 +55,15 @@ class NotesListViewModel @AssistedInject constructor(
                 }
 
                 is NetworkResult.Error -> {
-                    _uiState.value = UiState.Error(result.message ?: "Failed to load notes")
+                    _uiState.value = UiState.Error(UiText.Resource(LR.string.failed_load_notes))
                 }
 
                 is NetworkResult.Exception -> {
                     _uiState.value =
-                        UiState.Error(result.throwable.localizedMessage ?: "Network error")
+                        UiState.Error(UiText.Resource(LR.string.exception_network_connection_failed))
                 }
 
-                is NetworkResult.Loading -> {
-                    _uiState.value = UiState.Loading
-                }
+                is NetworkResult.Loading -> {}
             }
         }
     }
@@ -66,12 +72,19 @@ class NotesListViewModel @AssistedInject constructor(
         viewModelScope.launch {
             when (val result = noteRepository.deleteNote(id = noteId, userId = userId)) {
                 is NetworkResult.Success -> {
+                    _effect.send(UiEffect.ShowSnackbar(UiText.Resource(LR.string.success_delete_note)))
                     loadNotes()
                 }
 
-                is NetworkResult.Error -> {} // TODO
-                is NetworkResult.Exception -> {} // TODO
-                is NetworkResult.Loading -> {} // TODO
+                is NetworkResult.Error -> {
+                    _effect.send(UiEffect.ShowSnackbar(UiText.Resource(LR.string.failed_delete_note)))
+                }
+
+                is NetworkResult.Exception -> {
+                    _effect.send(UiEffect.ShowSnackbar(UiText.Resource(LR.string.exception_network_connection_failed)))
+                }
+
+                is NetworkResult.Loading -> {}
             }
         }
     }

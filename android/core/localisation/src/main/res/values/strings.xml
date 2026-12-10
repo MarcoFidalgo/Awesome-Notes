@@ -16,6 +16,19 @@
     <string name="has_account_prompt">Already have an account? Sign In</string>
     <string name="hide_password">Hide password</string>
     <string name="show_password">Show password</string>
+    <string name="auth_password_min_chars">Password must be at least 8 characters</string>
+    <string name="auth_empty_username_password">Username and password cannot be empty</string>
+    <string name="auth_invalid_username_password">Invalid username or password</string>
+    <string name="auth_authentication_failed">Authentication failed</string>
+
+    <!-- Registration -->
+    <string name="registration_failed">Registration failed</string>
+    <string name="registration_success">Account created successfully</string>
+
+    <!-- Exceptions -->
+    <string name="exception_network_connection_failed">Network connection failed</string>
+    <string name="exception_unexpected_error">Unexpected Error</string>
+
 
     <!-- Notes List -->
     <string name="my_notes">My Notes</string>
@@ -25,6 +38,10 @@
     <string name="add_note">Add Note</string>
     <string name="delete_note">Delete Note</string>
 
+    <string name="failed_load_notes">Failed to load notes</string>
+    <string name="failed_delete_note">Failed to delete note</string>
+    <string name="success_delete_note">Note successfully deleted</string>
+
     <!-- Note Detail -->
     <string name="edit_note">Edit Note</string>
     <string name="new_note">New Note</string>
@@ -33,4 +50,8 @@
     <string name="use_gps_location">Use current GPS location</string>
     <string name="save_note">Save Note</string>
     <string name="back">Back</string>
+    <string name="title_cannot_be_blank">Title cannot be blank</string>
+
+    <string name="failed_load_note">Failed to load note</string>
+    <string name="failed_save_note">Failed to save note</string>
 </resources>

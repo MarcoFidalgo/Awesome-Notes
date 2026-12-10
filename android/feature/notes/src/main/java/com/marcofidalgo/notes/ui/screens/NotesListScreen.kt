@@ -19,6 +19,8 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,18 +29,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.marcofidalgo.designsystem.UiEffect
 import com.marcofidalgo.designsystem.UiState
+import com.marcofidalgo.designsystem.UiText
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
-import com.marcofidalgo.localisation.R as LR
+import com.marcofidalgo.designsystem.ui.components.ErrorMessage
 import com.marcofidalgo.network.data.remote.dto.NoteResponse
 import com.marcofidalgo.notes.ui.components.list.NoteItemCard
 import com.marcofidalgo.notes.viewmodel.NotesListViewModel
+import kotlinx.coroutines.flow.collectLatest
+import com.marcofidalgo.localisation.R as LR
 
 @Composable
 fun NotesListScreen(
@@ -48,14 +56,27 @@ fun NotesListScreen(
         creationCallback = { factory -> factory.create(userId) }
     )
 ) {
+    val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(Unit) {
         viewModel.loadNotes()
     }
 
+    LaunchedEffect(Unit) {
+        viewModel.effect.collectLatest { effect ->
+            when (effect) {
+                is UiEffect.ShowSnackbar -> {
+                    snackbarHostState.showSnackbar(effect.message.asString(context))
+                }
+            }
+        }
+    }
+
     NotesListContent(
         uiState = uiState,
+        snackbarHostState = snackbarHostState,
         onNoteClick = onNoteClick,
         onRetry = { viewModel.loadNotes() },
         onDeleteNote = { noteId -> viewModel.deleteNote(noteId) }
@@ -66,6 +87,7 @@ fun NotesListScreen(
 @Composable
 fun NotesListContent(
     uiState: UiState<List<NoteResponse>>,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     onNoteClick: (noteId: String?) -> Unit,
     onRetry: () -> Unit,
     onDeleteNote: (noteId: String) -> Unit,
@@ -76,6 +98,7 @@ fun NotesListContent(
         color = MaterialTheme.colorScheme.background
     ) {
         Scaffold(
+            snackbarHost = { SnackbarHost(snackbarHostState) },
             topBar = {
                 TopAppBar(
                     title = { Text(stringResource(LR.string.my_notes)) }
@@ -83,7 +106,10 @@ fun NotesListContent(
             },
             floatingActionButton = {
                 FloatingActionButton(onClick = { onNoteClick(null) }) {
-                    Icon(imageVector = Icons.Default.Add, contentDescription = stringResource(LR.string.add_note))
+                    Icon(
+                        imageVector = Icons.Default.Add,
+                        contentDescription = stringResource(LR.string.add_note)
+                    )
                 }
             }
         ) { innerPadding ->
@@ -136,10 +162,8 @@ fun NotesListContent(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            Text(
-                                text = uiState.message,
-                                color = MaterialTheme.colorScheme.error,
-                                style = MaterialTheme.typography.bodyMedium
+                            ErrorMessage(
+                                message = uiState.message
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                             TextButton(onClick = onRetry) {
@@ -245,7 +269,7 @@ private fun NotesListEmptyPreview() {
 private fun NotesListErrorPreview() {
     AwesomeNotesTheme {
         NotesListContent(
-            uiState = UiState.Error("Failed to connect to server"),
+            uiState = UiState.Error(UiText.Resource(LR.string.exception_network_connection_failed)),
             onNoteClick = {},
             onRetry = {},
             onDeleteNote = {}

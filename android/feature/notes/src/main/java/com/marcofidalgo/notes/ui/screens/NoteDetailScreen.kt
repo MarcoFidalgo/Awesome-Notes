@@ -29,14 +29,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.marcofidalgo.designsystem.ui.components.AwesomeTextField
-import com.marcofidalgo.designsystem.ui.components.PrimaryButton
+import com.marcofidalgo.designsystem.UiText
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
-import com.marcofidalgo.localisation.R as LR
+import com.marcofidalgo.designsystem.ui.components.AwesomeTextField
+import com.marcofidalgo.designsystem.ui.components.ErrorMessage
+import com.marcofidalgo.designsystem.ui.components.PrimaryButton
 import com.marcofidalgo.notes.ui.components.details.UseGpsLocationRow
 import com.marcofidalgo.notes.viewmodel.NoteDetailUiState
 import com.marcofidalgo.notes.viewmodel.NoteDetailViewModel
 import kotlinx.coroutines.flow.collectLatest
+import com.marcofidalgo.localisation.R as LR
 
 @Composable
 fun NoteDetailScreen(
@@ -143,13 +145,9 @@ fun NoteDetailContent(
                         )
 
                         val errorMessage = uiState.loadError ?: uiState.saveError
-                        if (errorMessage != null) {
+                        errorMessage?.let {
                             Spacer(modifier = Modifier.height(12.dp))
-                            Text(
-                                text = errorMessage,
-                                color = MaterialTheme.colorScheme.error,
-                                style = MaterialTheme.typography.bodySmall
-                            )
+                            ErrorMessage(message = it)
                         }
 
                         Spacer(modifier = Modifier.height(24.dp))
@@ -228,7 +226,7 @@ private fun NoteDetailErrorPreview() {
     AwesomeNotesTheme {
         NoteDetailContent(
             isEditing = false,
-            uiState = NoteDetailUiState(saveError = "Title cannot be blank"),
+            uiState = NoteDetailUiState(saveError = UiText.Resource(LR.string.title_cannot_be_blank)),
             onTitleChange = {},
             onContentChange = {},
             onUseCurrentLocationChange = {},
