@@ -118,99 +118,93 @@ fun RegisterContent(
         Scaffold(
             snackbarHost = { SnackbarHost(snackbarHostState) }
         ) { innerPadding ->
-            Box(
+            Column(
                 modifier = Modifier
-                    .fillMaxSize()
                     .padding(innerPadding)
-                    .padding(24.dp)
+                    .fillMaxSize()
+                    .padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
             ) {
-                Column(
-                    modifier = Modifier.fillMaxSize(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .fillMaxHeight(0.24f),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .fillMaxHeight(0.24f),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Image(
-                            painter = painterResource(DR.drawable.ic_launcher_foreground),
-                            contentDescription = null,
-                            modifier = Modifier.size(144.dp)
-                        )
-                    }
-
-                    Text(
-                        text = stringResource(LR.string.create_account),
-                        style = MaterialTheme.typography.headlineLarge,
-                        color = MaterialTheme.colorScheme.primary
+                    Image(
+                        painter = painterResource(DR.drawable.ic_launcher_foreground),
+                        contentDescription = null,
+                        modifier = Modifier.size(144.dp)
                     )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Text(
-                        text = stringResource(LR.string.register_subtitle),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    Spacer(modifier = Modifier.height(32.dp))
-
-                    OutlinedTextField(
-                        value = username,
-                        onValueChange = onUsernameChange,
-                        label = { Text(stringResource(LR.string.username)) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Text,
-                            imeAction = ImeAction.Next
-                        )
-                    )
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    PasswordTextField(
-                        value = password,
-                        onValueChange = onPasswordChange,
-                        label = stringResource(LR.string.password_min_chars),
-                        imeAction = ImeAction.Next
-                    )
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    PasswordTextField(
-                        value = confirmPassword,
-                        onValueChange = onConfirmPasswordChange,
-                        label = stringResource(LR.string.confirm_password),
-                        imeAction = ImeAction.Done
-                    )
-
-                    if (uiState is UiState.Error) {
-                        Spacer(modifier = Modifier.height(12.dp))
-                        ErrorMessage(
-                            message = uiState.message
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(24.dp))
-
-                    PrimaryButton(
-                        text = stringResource(LR.string.register),
-                        onClick = onRegisterClick,
-                        isLoading = uiState is UiState.Loading
-                    )
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    TextButton(onClick = onNavigateToLogin) {
-                        Text(stringResource(LR.string.has_account_prompt))
-                    }
                 }
 
+                Text(
+                    text = stringResource(LR.string.create_account),
+                    style = MaterialTheme.typography.headlineLarge,
+                    color = MaterialTheme.colorScheme.primary
+                )
 
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text(
+                    text = stringResource(LR.string.register_subtitle),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Spacer(modifier = Modifier.height(32.dp))
+
+                OutlinedTextField(
+                    value = username,
+                    onValueChange = onUsernameChange,
+                    label = { Text(stringResource(LR.string.username)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Text,
+                        imeAction = ImeAction.Next
+                    )
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                PasswordTextField(
+                    value = password,
+                    onValueChange = onPasswordChange,
+                    label = stringResource(LR.string.password_min_chars),
+                    imeAction = ImeAction.Next
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                PasswordTextField(
+                    value = confirmPassword,
+                    onValueChange = onConfirmPasswordChange,
+                    label = stringResource(LR.string.confirm_password),
+                    imeAction = ImeAction.Done
+                )
+
+                if (uiState is UiState.Error) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    ErrorMessage(
+                        message = uiState.message
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                PrimaryButton(
+                    text = stringResource(LR.string.register),
+                    onClick = onRegisterClick,
+                    isLoading = uiState is UiState.Loading
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                TextButton(onClick = onNavigateToLogin) {
+                    Text(stringResource(LR.string.has_account_prompt))
+                }
             }
         }
     }
