@@ -29,9 +29,13 @@ class RegisterViewModel @Inject constructor(
     private val _effect = Channel<UiEffect>(Channel.BUFFERED)
     val effect = _effect.receiveAsFlow()
 
-    fun register(username: String, password: String) {
-        if (username.isBlank() || password.isBlank()) {
-            _uiState.value = UiState.Error(UiText.Resource(LR.string.auth_empty_username_password))
+    fun register(username: String, password: String, confirmPassword: String) {
+        if (username.isBlank() || password.isBlank() || confirmPassword.isBlank()) {
+            _uiState.value = UiState.Error(UiText.Resource(LR.string.auth_empty_fields))
+            return
+        }
+        if (password != confirmPassword) {
+            _uiState.value = UiState.Error(UiText.Resource(LR.string.auth_passwords_do_not_match))
             return
         }
         if (password.length < 8) {

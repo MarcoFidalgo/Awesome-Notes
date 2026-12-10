@@ -18,6 +18,9 @@
     <string name="show_password">Show password</string>
     <string name="auth_password_min_chars">Password must be at least 8 characters</string>
     <string name="auth_empty_username_password">Username and password cannot be empty</string>
+    <string name="auth_empty_fields">All fields cannot be empty</string>
+    <string name="auth_passwords_do_not_match">Passwords do not match</string>
+    <string name="confirm_password">Confirm Password</string>
     <string name="auth_invalid_username_password">Invalid username or password</string>
     <string name="auth_authentication_failed">Authentication failed</string>
 

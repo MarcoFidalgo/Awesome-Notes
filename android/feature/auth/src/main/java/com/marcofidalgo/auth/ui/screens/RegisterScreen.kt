@@ -56,6 +56,7 @@ fun RegisterScreen(
 
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var confirmPassword by remember { mutableStateOf("") }
 
     LaunchedEffect(Unit) {
         viewModel.effect.collectLatest { effect ->
@@ -78,11 +79,13 @@ fun RegisterScreen(
     RegisterContent(
         username = username,
         password = password,
+        confirmPassword = confirmPassword,
         uiState = uiState,
         snackbarHostState = snackbarHostState,
         onUsernameChange = { username = it },
         onPasswordChange = { password = it },
-        onRegisterClick = { viewModel.register(username, password) },
+        onConfirmPasswordChange = { confirmPassword = it },
+        onRegisterClick = { viewModel.register(username, password, confirmPassword) },
         onNavigateToLogin = onNavigateToLogin
     )
 }
@@ -91,10 +94,12 @@ fun RegisterScreen(
 fun RegisterContent(
     username: String,
     password: String,
+    confirmPassword: String,
     uiState: UiState<UserResponse>?,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     onUsernameChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
+    onConfirmPasswordChange: (String) -> Unit,
     onRegisterClick: () -> Unit,
     onNavigateToLogin: () -> Unit,
     modifier: Modifier = Modifier
@@ -148,6 +153,15 @@ fun RegisterContent(
                     value = password,
                     onValueChange = onPasswordChange,
                     label = stringResource(LR.string.password_min_chars),
+                    imeAction = ImeAction.Next
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                PasswordTextField(
+                    value = confirmPassword,
+                    onValueChange = onConfirmPasswordChange,
+                    label = stringResource(LR.string.confirm_password),
                     imeAction = ImeAction.Done
                 )
 
@@ -183,9 +197,11 @@ private fun RegisterContentLightPreview() {
         RegisterContent(
             username = "marco",
             password = "password123",
+            confirmPassword = "password123",
             uiState = null,
             onUsernameChange = {},
             onPasswordChange = {},
+            onConfirmPasswordChange = {},
             onRegisterClick = {},
             onNavigateToLogin = {}
         )
@@ -199,9 +215,11 @@ private fun RegisterContentDarkPreview() {
         RegisterContent(
             username = "marco",
             password = "password123",
+            confirmPassword = "password123",
             uiState = null,
             onUsernameChange = {},
             onPasswordChange = {},
+            onConfirmPasswordChange = {},
             onRegisterClick = {},
             onNavigateToLogin = {}
         )
@@ -215,9 +233,11 @@ private fun RegisterContentLoadingPreview() {
         RegisterContent(
             username = "marco",
             password = "password123",
+            confirmPassword = "password123",
             uiState = UiState.Loading,
             onUsernameChange = {},
             onPasswordChange = {},
+            onConfirmPasswordChange = {},
             onRegisterClick = {},
             onNavigateToLogin = {}
         )
@@ -231,9 +251,11 @@ private fun RegisterContentErrorPreview() {
         RegisterContent(
             username = "marco",
             password = "password123",
+            confirmPassword = "password123",
             uiState = UiState.Error("Username already exists"),
             onUsernameChange = {},
             onPasswordChange = {},
+            onConfirmPasswordChange = {},
             onRegisterClick = {},
             onNavigateToLogin = {}
         )

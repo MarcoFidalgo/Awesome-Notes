@@ -18,6 +18,9 @@
     <string name="show_password">Mostrar palavra-passe</string>
     <string name="auth_password_min_chars">A palavra-passe deve ter pelo menos 8 caracteres</string>
     <string name="auth_empty_username_password">O nome de utilizador e a palavra-passe não podem estar vazios</string>
+    <string name="auth_empty_fields">Todos os campos não podem estar vazios</string>
+    <string name="auth_passwords_do_not_match">As palavras-passe não coincidem</string>
+    <string name="confirm_password">Confirmar palavra-passe</string>
     <string name="auth_invalid_username_password">Nome de utilizador ou palavra-passe inválidos</string>
     <string name="auth_authentication_failed">Falha na autenticação</string>
 
