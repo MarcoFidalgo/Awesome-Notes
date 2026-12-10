@@ -36,6 +36,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.marcofidalgo.auth.viewmodel.RegisterViewModel
 import com.marcofidalgo.designsystem.UiEffect
 import com.marcofidalgo.designsystem.UiState
+import com.marcofidalgo.designsystem.UiText
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
 import com.marcofidalgo.designsystem.ui.components.ErrorMessage
 import com.marcofidalgo.designsystem.ui.components.PasswordTextField
@@ -252,7 +253,7 @@ private fun RegisterContentErrorPreview() {
             username = "marco",
             password = "password123",
             confirmPassword = "password123",
-            uiState = UiState.Error("Username already exists"),
+            uiState = UiState.Error(UiText.Resource(LR.string.registration_user_already_exists)),
             onUsernameChange = {},
             onPasswordChange = {},
             onConfirmPasswordChange = {},

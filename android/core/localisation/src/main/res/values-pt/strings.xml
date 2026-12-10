@@ -25,6 +25,7 @@
     <string name="auth_authentication_failed">Falha na autenticação</string>
 
     <!-- Registration -->
+    <string name="registration_user_already_exists">O nome de utilizador já existe</string>
     <string name="registration_failed">Falha no registo</string>
     <string name="registration_success">Conta criada com sucesso</string>
 
@@ -40,6 +41,7 @@
     <string name="retry">Tentar novamente</string>
     <string name="add_note">Adicionar Nota</string>
     <string name="delete_note">Eliminar Nota</string>
+    <string name="logout">Terminar sessão</string>
 
     <string name="failed_load_notes">Falha ao carregar as notas</string>
     <string name="failed_delete_note">Falha ao eliminar a nota</string>

@@ -11,12 +11,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.NoteAlt
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -52,6 +54,7 @@ import com.marcofidalgo.localisation.R as LR
 fun NotesListScreen(
     userId: String,
     onNoteClick: (noteId: String?) -> Unit,
+    onLogout: () -> Unit,
     viewModel: NotesListViewModel = hiltViewModel<NotesListViewModel, NotesListViewModel.Factory>(
         creationCallback = { factory -> factory.create(userId) }
     )
@@ -78,6 +81,7 @@ fun NotesListScreen(
         uiState = uiState,
         snackbarHostState = snackbarHostState,
         onNoteClick = onNoteClick,
+        onLogout = onLogout,
         onRetry = { viewModel.loadNotes() },
         onDeleteNote = { noteId -> viewModel.deleteNote(noteId) }
     )
@@ -89,6 +93,7 @@ fun NotesListContent(
     uiState: UiState<List<NoteResponse>>,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     onNoteClick: (noteId: String?) -> Unit,
+    onLogout: () -> Unit,
     onRetry: () -> Unit,
     onDeleteNote: (noteId: String) -> Unit,
     modifier: Modifier = Modifier
@@ -101,7 +106,15 @@ fun NotesListContent(
             snackbarHost = { SnackbarHost(snackbarHostState) },
             topBar = {
                 TopAppBar(
-                    title = { Text(stringResource(LR.string.my_notes)) }
+                    title = { Text(stringResource(LR.string.my_notes)) },
+                    actions = {
+                        IconButton(onClick = onLogout) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.Logout,
+                                contentDescription = stringResource(LR.string.logout)
+                            )
+                        }
+                    }
                 )
             },
             floatingActionButton = {
@@ -221,6 +234,7 @@ private fun NotesListLightPreview() {
         NotesListContent(
             uiState = UiState.Success(sampleNotes),
             onNoteClick = {},
+            onLogout = {},
             onRetry = {},
             onDeleteNote = {}
         )
@@ -245,6 +259,7 @@ private fun NotesListDarkPreview() {
         NotesListContent(
             uiState = UiState.Success(sampleNotes),
             onNoteClick = {},
+            onLogout = {},
             onRetry = {},
             onDeleteNote = {}
         )
@@ -257,6 +272,7 @@ private fun NotesListEmptyPreview() {
     AwesomeNotesTheme {
         NotesListContent(
             uiState = UiState.Empty,
+            onLogout = {},
             onNoteClick = {},
             onRetry = {},
             onDeleteNote = {}
@@ -270,6 +286,7 @@ private fun NotesListErrorPreview() {
     AwesomeNotesTheme {
         NotesListContent(
             uiState = UiState.Error(UiText.Resource(LR.string.exception_network_connection_failed)),
+            onLogout = {},
             onNoteClick = {},
             onRetry = {},
             onDeleteNote = {}

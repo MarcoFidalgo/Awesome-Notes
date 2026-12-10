@@ -25,6 +25,9 @@
     <string name="auth_authentication_failed">Authentication failed</string>
 
     <!-- Registration -->
+    <string name="registration_user_already_exists">Username already exists</string>
+
+
     <string name="registration_failed">Registration failed</string>
     <string name="registration_success">Account created successfully</string>
 
@@ -40,6 +43,7 @@
     <string name="retry">Retry</string>
     <string name="add_note">Add Note</string>
     <string name="delete_note">Delete Note</string>
+    <string name="logout">Logout</string>
 
     <string name="failed_load_notes">Failed to load notes</string>
     <string name="failed_delete_note">Failed to delete note</string>

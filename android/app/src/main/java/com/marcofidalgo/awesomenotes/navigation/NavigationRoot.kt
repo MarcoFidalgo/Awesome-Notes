@@ -49,6 +49,10 @@ fun NavigationRoot(
                 userId = key.userId,
                 onNoteClick = { noteId ->
                     backstack.add(NotesRoute.NoteDetail(noteId = noteId, userId = key.userId))
+                },
+                onLogout = {
+                    backstack.clear()
+                    backstack.add(AuthRoute.Login)
                 }
             )
         }
