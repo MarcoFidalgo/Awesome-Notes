@@ -80,6 +80,7 @@ cd android
 4. **Robust UX States**: Every screen gracefully handles **Loading**, **Empty**, and **Error** (offline/bad connection) states.
 5. **Configuration Changes & Process Death**: Fully supported via Jetpack `SavedStateHandle`.
 6. **Multi-language Support**: Fully localized in English and Portuguese (`values` and `values-pt`).
+7. **Custom Build Variants (`debugSlow`)**: Includes a dedicated `debugSlow` build variant (with app ID suffix `.slow` to run side-by-side with standard debug builds) for testing app performance under poor/slow network conditions.
 
 ---
 
