@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.marcofidalgo.designsystem.UiEffect
 import com.marcofidalgo.designsystem.UiText
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
 import com.marcofidalgo.designsystem.ui.components.AwesomeTextField
@@ -46,7 +47,6 @@ import com.marcofidalgo.designsystem.ui.components.PrimaryButton
 import com.marcofidalgo.notes.ui.components.details.UseGpsLocationRow
 import com.marcofidalgo.notes.viewmodel.NoteDetailUiState
 import com.marcofidalgo.notes.viewmodel.NoteDetailViewModel
-import kotlinx.coroutines.flow.collectLatest
 import com.marcofidalgo.localisation.R as LR
 
 @Composable
@@ -54,6 +54,7 @@ fun NoteDetailScreen(
     userId: String,
     noteId: String?,
     onBackClick: () -> Unit,
+    onShowSnackbar: (String) -> Unit,
     viewModel: NoteDetailViewModel = hiltViewModel<NoteDetailViewModel, NoteDetailViewModel.Factory>(
         creationCallback = { factory -> factory.create(userId, noteId) }
     )
@@ -68,10 +69,10 @@ fun NoteDetailScreen(
     }
 
     LaunchedEffect(Unit) {
-        viewModel.effect.collectLatest { effect ->
+        viewModel.effect.collect { effect -> // collectLatest: NOK if we want to collect multiple in a row
             when (effect) {
-                is NoteDetailViewModel.UiEffect.NavigateBack -> onBackClick()
-                is NoteDetailViewModel.UiEffect.ShowToast -> {}
+                is UiEffect.NavigateBack -> onBackClick()
+                is UiEffect.ShowSnackbar -> onShowSnackbar(effect.message.asString(context))
             }
         }
     }
@@ -117,7 +118,8 @@ fun NoteDetailContent(
     val focusManager = LocalFocusManager.current
 
     Surface(
-        modifier = modifier.fillMaxSize()
+        modifier = modifier
+            .fillMaxSize()
             .pointerInput(Unit) {
                 detectTapGestures(onTap = {
                     focusManager.clearFocus()

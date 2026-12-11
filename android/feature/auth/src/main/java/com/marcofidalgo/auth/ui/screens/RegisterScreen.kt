@@ -20,8 +20,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,7 +28,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -62,22 +59,24 @@ import com.marcofidalgo.localisation.R as LR
 fun RegisterScreen(
     onNavigateToLogin: () -> Unit,
     onRegisterSuccess: (userId: String) -> Unit,
+    onShowSnackbar: (String) -> Unit,
     viewModel: RegisterViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
 
     var username by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
     var confirmPassword by rememberSaveable { mutableStateOf("") }
 
     LaunchedEffect(Unit) {
-        viewModel.effect.collectLatest { effect ->
+        viewModel.effect.collectLatest { effect -> // collectLatest: NOK if we want to collect multiple in a row
             when (effect) {
                 is UiEffect.ShowSnackbar -> {
-                    snackbarHostState.showSnackbar(effect.message.asString(context))
+                    onShowSnackbar(effect.message.asString(context))
                 }
+
+                UiEffect.NavigateBack -> Unit
             }
         }
     }
@@ -95,7 +94,6 @@ fun RegisterScreen(
         password = password,
         confirmPassword = confirmPassword,
         uiState = uiState,
-        snackbarHostState = snackbarHostState,
         onUsernameChange = { username = it },
         onPasswordChange = { password = it },
         onConfirmPasswordChange = { confirmPassword = it },
@@ -110,7 +108,6 @@ fun RegisterContent(
     password: String,
     confirmPassword: String,
     uiState: UiState<UserResponse>?,
-    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     onUsernameChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
     onConfirmPasswordChange: (String) -> Unit,
@@ -124,9 +121,7 @@ fun RegisterContent(
         modifier = modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background
     ) {
-        Scaffold(
-            snackbarHost = { SnackbarHost(snackbarHostState) }
-        ) { innerPadding ->
+        Scaffold { innerPadding ->
             Column(
                 modifier = Modifier
                     .fillMaxSize()

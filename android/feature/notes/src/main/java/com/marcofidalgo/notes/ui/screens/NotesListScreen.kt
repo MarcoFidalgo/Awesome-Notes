@@ -21,8 +21,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -31,7 +29,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -55,31 +52,32 @@ fun NotesListScreen(
     userId: String,
     onNoteClick: (noteId: String?) -> Unit,
     onLogout: () -> Unit,
+    onShowSnackbar: (String) -> Unit,
     viewModel: NotesListViewModel = hiltViewModel<NotesListViewModel, NotesListViewModel.Factory>(
         creationCallback = { factory -> factory.create(userId) }
     )
 ) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(Unit) {
         viewModel.loadNotes()
     }
 
     LaunchedEffect(Unit) {
-        viewModel.effect.collectLatest { effect ->
+        viewModel.effect.collectLatest { effect -> // collectLatest: NOK if we want to collect multiple in a row
             when (effect) {
                 is UiEffect.ShowSnackbar -> {
-                    snackbarHostState.showSnackbar(effect.message.asString(context))
+                    onShowSnackbar(effect.message.asString(context))
                 }
+
+                is UiEffect.NavigateBack -> Unit
             }
         }
     }
 
     NotesListContent(
         uiState = uiState,
-        snackbarHostState = snackbarHostState,
         onNoteClick = onNoteClick,
         onLogout = onLogout,
         onRetry = { viewModel.loadNotes() },
@@ -91,7 +89,6 @@ fun NotesListScreen(
 @Composable
 fun NotesListContent(
     uiState: UiState<List<NoteResponse>>,
-    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     onNoteClick: (noteId: String?) -> Unit,
     onLogout: () -> Unit,
     onRetry: () -> Unit,
@@ -103,7 +100,6 @@ fun NotesListContent(
         color = MaterialTheme.colorScheme.background
     ) {
         Scaffold(
-            snackbarHost = { SnackbarHost(snackbarHostState) },
             topBar = {
                 TopAppBar(
                     title = { Text(stringResource(LR.string.my_notes)) },

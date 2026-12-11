@@ -47,7 +47,8 @@
 
     <string name="failed_load_notes">Failed to load notes</string>
     <string name="failed_delete_note">Failed to delete note</string>
-    <string name="success_delete_note">Note successfully deleted</string>
+    <string name="success_delete_note">Note deleted successfully</string>
+    <string name="success_create_note">Note created successfully</string>
 
     <!-- Note Detail -->
     <string name="edit_note">Edit Note</string>

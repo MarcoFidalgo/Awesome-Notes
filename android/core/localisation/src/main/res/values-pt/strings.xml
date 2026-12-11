@@ -46,6 +46,7 @@
     <string name="failed_load_notes">Falha ao carregar as notas</string>
     <string name="failed_delete_note">Falha ao eliminar a nota</string>
     <string name="success_delete_note">Nota eliminada com sucesso</string>
+    <string name="success_create_note">Nota criada com sucesso</string>
 
     <!-- Note Detail -->
     <string name="edit_note">Editar Nota</string>

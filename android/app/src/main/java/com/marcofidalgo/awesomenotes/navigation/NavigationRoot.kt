@@ -1,6 +1,13 @@
 package com.marcofidalgo.awesomenotes.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
@@ -13,6 +20,7 @@ import com.marcofidalgo.auth.ui.screens.RegisterScreen
 import com.marcofidalgo.notes.navigation.NotesRoute
 import com.marcofidalgo.notes.ui.screens.NoteDetailScreen
 import com.marcofidalgo.notes.ui.screens.NotesListScreen
+import kotlinx.coroutines.launch
 
 @Composable
 fun NavigationRoot(
@@ -20,6 +28,12 @@ fun NavigationRoot(
     initialRoute: NavKey = AuthRoute.Login
 ) {
     val backstack = rememberNavBackStack(initialRoute)
+
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val showSnackbar: (String) -> Unit = { message ->
+        scope.launch { snackbarHostState.showSnackbar(message) }
+    }
 
     val entryProvider: (NavKey) -> NavEntry<NavKey> = entryProvider {
         entry<AuthRoute.Login> {
@@ -40,7 +54,8 @@ fun NavigationRoot(
                 },
                 onRegisterSuccess = { userId ->
                     backstack.add(NotesRoute.NotesList(userId = userId))
-                }
+                },
+                onShowSnackbar = showSnackbar
             )
         }
 
@@ -53,7 +68,8 @@ fun NavigationRoot(
                 onLogout = {
                     backstack.clear()
                     backstack.add(AuthRoute.Login)
-                }
+                },
+                onShowSnackbar = showSnackbar
             )
         }
 
@@ -63,15 +79,25 @@ fun NavigationRoot(
                 noteId = key.noteId,
                 onBackClick = {
                     backstack.removeLastOrNull()
-                }
+                },
+                onShowSnackbar = showSnackbar
             )
         }
     }
 
-    NavDisplay(
-        backStack = backstack,
-        onBack = { backstack.removeLastOrNull() },
-        entryProvider = entryProvider,
-        modifier = modifier
-    )
+    Box(modifier = modifier) {
+        NavDisplay(
+            backStack = backstack,
+            onBack = { backstack.removeLastOrNull() },
+            entryProvider = entryProvider,
+            modifier = modifier
+        )
+
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .safeDrawingPadding()
+        )
+    }
 }

@@ -3,6 +3,7 @@ package com.marcofidalgo.notes.viewmodel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.marcofidalgo.designsystem.UiEffect
 import com.marcofidalgo.designsystem.UiText
 import com.marcofidalgo.network.data.remote.util.NetworkResult
 import com.marcofidalgo.network.data.repository.NoteRepository
@@ -60,11 +61,6 @@ class NoteDetailViewModel @AssistedInject constructor(
 
     private val _effect = Channel<UiEffect>(Channel.BUFFERED)
     val effect = _effect.receiveAsFlow()
-
-    sealed interface UiEffect {
-        data object NavigateBack : UiEffect
-        data class ShowToast(val message: String) : UiEffect
-    }
 
     val isEditing: Boolean get() = noteId != null
 
@@ -215,6 +211,7 @@ class NoteDetailViewModel @AssistedInject constructor(
                             isSaving = false
                         )
                     }
+                    _effect.send(UiEffect.ShowSnackbar(UiText.Resource(LR.string.success_create_note)))
                     _effect.send(UiEffect.NavigateBack)
                 }
 
