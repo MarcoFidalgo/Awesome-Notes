@@ -169,7 +169,6 @@ class NoteDetailViewModelTest {
         assertEquals(38.71, viewModel.uiState.value.latitude)
         assertEquals(-9.13, viewModel.uiState.value.longitude)
         assertEquals("Saved Note Title", savedStateHandle.get<String>("title"))
-        assertEquals("note-123", savedStateHandle.get<String>("noteId"))
     }
 
     @Test
@@ -216,5 +215,40 @@ class NoteDetailViewModelTest {
         assertFalse(viewModel.uiState.value.isSaving)
         assertEquals("", viewModel.uiState.value.title)
         assertEquals("", viewModel.uiState.value.content)
+    }
+
+    @Test
+    fun `re-calling loadNote after save reloads updated note data`() = runTest {
+        // Arrange
+        val savedStateHandle = SavedStateHandle()
+        val initialNote = NoteResponse(
+            id = "note-123",
+            title = "Initial Title",
+            content = "Initial Content",
+            createdAt = "2025-02-17T12:00:00Z",
+            updatedAt = "2025-02-17T12:00:00Z"
+        )
+        val updatedNote = initialNote.copy(title = "Updated Title", content = "Updated Content")
+
+        coEvery { noteRepository.getNoteById("note-123", "user-123") } returns NetworkResult.Success(initialNote) andThen NetworkResult.Success(updatedNote)
+        coEvery { noteRepository.updateNote(id = "note-123", userId = "user-123", title = "Updated Title", content = "Updated Content", latitude = any(), longitude = any()) } returns NetworkResult.Success(updatedNote)
+
+        val viewModel = NoteDetailViewModel("user-123", "note-123", locationTracker, noteRepository, savedStateHandle)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // 1. Edit and save note first time
+        viewModel.onTitleChanged("Updated Title")
+        viewModel.onContentChanged("Updated Content")
+        viewModel.saveNote()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // 2. Simulate re-entering the screen for the second time (Approach 1: fresh ViewModel instance)
+        val secondSavedStateHandle = SavedStateHandle()
+        val secondViewModel = NoteDetailViewModel("user-123", "note-123", locationTracker, noteRepository, secondSavedStateHandle)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Assert: Note details are loaded properly on the second time
+        assertEquals("Updated Title", secondViewModel.uiState.value.title)
+        assertEquals("Updated Content", secondViewModel.uiState.value.content)
     }
 }

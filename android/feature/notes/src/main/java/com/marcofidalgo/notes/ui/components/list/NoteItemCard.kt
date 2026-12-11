@@ -21,11 +21,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
 import com.marcofidalgo.network.data.remote.dto.NoteResponse
+import com.marcofidalgo.localisation.R as LR
 
 @Composable
 fun NoteItemCard(
@@ -68,7 +70,7 @@ fun NoteItemCard(
                 Spacer(modifier = Modifier.height(8.dp))
                 val updatedAt = note.updatedAt
                 Text(
-                    text = "Updated: ${updatedAt.take(10)}",
+                    text = stringResource(LR.string.updated_at, updatedAt.take(10)),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.outline
                 )

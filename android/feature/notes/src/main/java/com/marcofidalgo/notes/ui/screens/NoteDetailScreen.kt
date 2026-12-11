@@ -28,6 +28,8 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import java.util.UUID
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
@@ -59,7 +61,7 @@ fun NoteDetailScreen(
     onBackClick: () -> Unit,
     onShowSnackbar: (String) -> Unit,
     viewModel: NoteDetailViewModel = hiltViewModel<NoteDetailViewModel, NoteDetailViewModel.Factory>(
-        key = noteId,
+        key = remember(noteId) { "$noteId-${UUID.randomUUID()}" },
         creationCallback = { factory -> factory.create(userId, noteId) }
     )
 ) {

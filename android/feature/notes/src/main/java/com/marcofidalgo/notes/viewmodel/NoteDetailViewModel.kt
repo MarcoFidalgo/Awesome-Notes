@@ -52,9 +52,9 @@ class NoteDetailViewModel @AssistedInject constructor(
 
     private val _uiState = MutableStateFlow(
         NoteDetailUiState(
-            title = if (savedStateHandle.get<String>(KEY_NOTE_ID) == noteId) savedStateHandle[KEY_TITLE] ?: "" else "",
-            content = if (savedStateHandle.get<String>(KEY_NOTE_ID) == noteId) savedStateHandle[KEY_CONTENT] ?: "" else "",
-            useCurrentLocation = savedStateHandle.get<String>(KEY_NOTE_ID) == noteId && (savedStateHandle[KEY_LOCATION] ?: false)
+            title = savedStateHandle[KEY_TITLE] ?: "",
+            content = savedStateHandle[KEY_CONTENT] ?: "",
+            useCurrentLocation = savedStateHandle[KEY_LOCATION] ?: false
         )
     )
     val uiState: StateFlow<NoteDetailUiState> = _uiState.asStateFlow()
@@ -65,12 +65,6 @@ class NoteDetailViewModel @AssistedInject constructor(
     val isEditing: Boolean get() = noteId != null
 
     init {
-        val savedNoteId = savedStateHandle.get<String>(KEY_NOTE_ID)
-        if (savedNoteId != noteId) {
-            clearSavedState()
-            savedStateHandle[KEY_NOTE_ID] = noteId
-        }
-
         if (noteId != null && savedStateHandle.get<String>(KEY_TITLE) == null) {
             loadNote(noteId)
         }
@@ -207,18 +201,10 @@ class NoteDetailViewModel @AssistedInject constructor(
             when (result) {
                 is NetworkResult.Success -> {
                     clearSavedState()
-                    _uiState.update {
-                        NoteDetailUiState(
-                            title = "",
-                            content = "",
-                            useCurrentLocation = false,
-                            latitude = null,
-                            longitude = null,
-                            isSaving = false
-                        )
-                    }
+                    _uiState.update { NoteDetailUiState() }
 
-                    val successMsgRes = if (isEditing) LR.string.success_update_note else LR.string.success_create_note
+                    val successMsgRes =
+                        if (isEditing) LR.string.success_update_note else LR.string.success_create_note
 
                     _effect.send(UiEffect.ShowSnackbar(UiText.Resource(successMsgRes)))
                     _effect.send(UiEffect.NavigateBack)
@@ -248,14 +234,12 @@ class NoteDetailViewModel @AssistedInject constructor(
     }
 
     private fun clearSavedState() {
-        savedStateHandle.remove<String>(KEY_NOTE_ID)
         savedStateHandle.remove<String>(KEY_TITLE)
         savedStateHandle.remove<String>(KEY_CONTENT)
         savedStateHandle.remove<Boolean>(KEY_LOCATION)
     }
 
     private companion object {
-        const val KEY_NOTE_ID = "noteId"
         const val KEY_TITLE = "title"
         const val KEY_CONTENT = "content"
         const val KEY_LOCATION = "useCurrentLocation"
