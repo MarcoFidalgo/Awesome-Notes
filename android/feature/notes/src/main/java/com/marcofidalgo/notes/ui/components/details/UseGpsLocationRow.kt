@@ -1,6 +1,7 @@
 package com.marcofidalgo.notes.ui.components.details
 
 import android.content.res.Configuration
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -26,7 +27,9 @@ fun UseGpsLocationRow(
     modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable { onUseCurrentLocationChange(!useCurrentLocation) },
         verticalAlignment = Alignment.CenterVertically
     ) {
         Checkbox(
