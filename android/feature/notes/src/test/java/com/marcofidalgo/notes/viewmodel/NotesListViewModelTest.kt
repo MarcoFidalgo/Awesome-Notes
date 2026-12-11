@@ -82,4 +82,36 @@ class NotesListViewModelTest {
         // Assert
         assertTrue(viewModel.uiState.value is UiState.Error)
     }
+
+    @Test
+    fun `onRequestDeleteNote sets noteToDelete`() = runTest {
+        // Arrange
+        coEvery { noteRepository.getNotes("user-123") } returns NetworkResult.Success(emptyList())
+        val viewModel = NotesListViewModel("user-123", noteRepository)
+        val note = NoteResponse(id = "note-1", title = "Test", content = "Test", createdAt = "", updatedAt = "")
+
+        // Act
+        viewModel.onRequestDeleteNote(note)
+
+        // Assert
+        assertEquals(note, viewModel.noteToDelete.value)
+    }
+
+    @Test
+    fun `confirmDeleteNote success deletes note and reloads`() = runTest {
+        // Arrange
+        coEvery { noteRepository.getNotes("user-123") } returns NetworkResult.Success(emptyList())
+        coEvery { noteRepository.deleteNote("note-1", "user-123") } returns NetworkResult.Success(Unit)
+        val viewModel = NotesListViewModel("user-123", noteRepository)
+        val note = NoteResponse(id = "note-1", title = "Test", content = "Test", createdAt = "", updatedAt = "")
+
+        // Act
+        viewModel.onRequestDeleteNote(note)
+        viewModel.confirmDeleteNote()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Assert
+        assertEquals(null, viewModel.noteToDelete.value)
+        assertEquals(false, viewModel.isDeleting.value)
+    }
 }

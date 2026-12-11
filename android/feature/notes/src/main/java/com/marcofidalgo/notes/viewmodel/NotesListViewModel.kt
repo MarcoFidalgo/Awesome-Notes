@@ -68,20 +68,44 @@ class NotesListViewModel @AssistedInject constructor(
         }
     }
 
-    fun deleteNote(noteId: String) {
+    private val _noteToDelete = MutableStateFlow<NoteResponse?>(null)
+    val noteToDelete: StateFlow<NoteResponse?> = _noteToDelete.asStateFlow()
+
+    private val _isDeleting = MutableStateFlow(false)
+    val isDeleting: StateFlow<Boolean> = _isDeleting.asStateFlow()
+
+    fun onRequestDeleteNote(note: NoteResponse) {
+        _noteToDelete.value = note
+    }
+
+    fun onDismissDeleteDialog() {
+        if (!_isDeleting.value) {
+            _noteToDelete.value = null
+        }
+    }
+
+    fun confirmDeleteNote() {
+        val note = _noteToDelete.value ?: return
         viewModelScope.launch {
-            when (val result = noteRepository.deleteNote(id = noteId, userId = userId)) {
+            _isDeleting.value = true
+            when (val result = noteRepository.deleteNote(id = note.id, userId = userId)) {
                 is NetworkResult.Success -> {
                     _effect.send(UiEffect.ShowSnackbar(UiText.Resource(LR.string.success_delete_note)))
+                    _isDeleting.value = false
+                    _noteToDelete.value = null
                     loadNotes()
                 }
 
                 is NetworkResult.Error -> {
                     _effect.send(UiEffect.ShowSnackbar(UiText.Resource(LR.string.failed_delete_note)))
+                    _isDeleting.value = false
+                    _noteToDelete.value = null
                 }
 
                 is NetworkResult.Exception -> {
                     _effect.send(UiEffect.ShowSnackbar(UiText.Resource(LR.string.exception_network_connection_failed)))
+                    _isDeleting.value = false
+                    _noteToDelete.value = null
                 }
 
                 is NetworkResult.Loading -> {}

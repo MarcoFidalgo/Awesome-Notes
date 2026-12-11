@@ -36,6 +36,11 @@
     <string name="exception_unexpected_error">Unexpected Error</string>
 
 
+    <!-- Generic -->
+    <string name="back">Back</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
+
     <!-- Notes List -->
     <string name="my_notes">My Notes</string>
     <string name="no_notes_yet">No notes yet</string>
@@ -43,6 +48,8 @@
     <string name="retry">Retry</string>
     <string name="add_note">Add Note</string>
     <string name="delete_note">Delete Note</string>
+    <string name="delete_note_confirmation_title">Delete Note</string>
+    <string name="delete_note_confirmation_message">Are you sure you want to delete this note?</string>
     <string name="logout">Logout</string>
 
     <string name="failed_load_notes">Failed to load notes</string>
@@ -57,7 +64,6 @@
     <string name="content">Content</string>
     <string name="use_gps_location">Use current GPS location</string>
     <string name="save_note">Save Note</string>
-    <string name="back">Back</string>
     <string name="title_cannot_be_blank">Title cannot be blank</string>
 
     <string name="failed_load_note">Failed to load note</string>

@@ -6,14 +6,19 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.NoteAlt
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -59,6 +64,8 @@ fun NotesListScreen(
 ) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
+    val noteToDelete by viewModel.noteToDelete.collectAsState()
+    val isDeleting by viewModel.isDeleting.collectAsState()
 
     LaunchedEffect(Unit) {
         viewModel.loadNotes()
@@ -78,10 +85,14 @@ fun NotesListScreen(
 
     NotesListContent(
         uiState = uiState,
+        noteToDelete = noteToDelete,
+        isDeleting = isDeleting,
         onNoteClick = onNoteClick,
         onLogout = onLogout,
         onRetry = { viewModel.loadNotes() },
-        onDeleteNote = { noteId -> viewModel.deleteNote(noteId) }
+        onDeleteNote = { note -> viewModel.onRequestDeleteNote(note) },
+        onConfirmDelete = { viewModel.confirmDeleteNote() },
+        onDismissDeleteDialog = { viewModel.onDismissDeleteDialog() }
     )
 }
 
@@ -89,10 +100,14 @@ fun NotesListScreen(
 @Composable
 fun NotesListContent(
     uiState: UiState<List<NoteResponse>>,
+    noteToDelete: NoteResponse? = null,
+    isDeleting: Boolean = false,
     onNoteClick: (noteId: String?) -> Unit,
     onLogout: () -> Unit,
     onRetry: () -> Unit,
-    onDeleteNote: (noteId: String) -> Unit,
+    onDeleteNote: (NoteResponse) -> Unit,
+    onConfirmDelete: () -> Unit = {},
+    onDismissDeleteDialog: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Surface(
@@ -127,6 +142,64 @@ fun NotesListContent(
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
+                if (noteToDelete != null) {
+                    AlertDialog(
+                        onDismissRequest = {
+                            if (!isDeleting) {
+                                onDismissDeleteDialog()
+                            }
+                        },
+                        title = {
+                            Text(text = stringResource(LR.string.delete_note_confirmation_title))
+                        },
+                        text = {
+                            Column {
+                                Text(text = stringResource(LR.string.delete_note_confirmation_message))
+                                if (isDeleting) {
+                                    Spacer(modifier = Modifier.height(16.dp))
+                                    Box(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        CircularProgressIndicator(
+                                            modifier = Modifier.size(36.dp),
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                }
+                            }
+                        },
+                        confirmButton = {
+                            Button(
+                                onClick = onConfirmDelete,
+                                enabled = !isDeleting,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = MaterialTheme.colorScheme.error,
+                                    contentColor = MaterialTheme.colorScheme.onError
+                                )
+                            ) {
+                                if (isDeleting) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(18.dp),
+                                        color = MaterialTheme.colorScheme.onError,
+                                        strokeWidth = 2.dp
+                                    )
+                                } else {
+                                    Text(stringResource(LR.string.confirm))
+                                }
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(
+                                onClick = onDismissDeleteDialog,
+                                enabled = !isDeleting
+                            ) {
+                                Text(stringResource(LR.string.cancel))
+                            }
+                        }
+                    )
+                }
+
                 when (uiState) {
                     is UiState.Loading -> {
                         CircularProgressIndicator(
@@ -192,7 +265,7 @@ fun NotesListContent(
                                 NoteItemCard(
                                     note = note,
                                     onClick = { onNoteClick(note.id) },
-                                    onDelete = { onDeleteNote(note.id) }
+                                    onDelete = { onDeleteNote(note) }
                                 )
                             }
                         }

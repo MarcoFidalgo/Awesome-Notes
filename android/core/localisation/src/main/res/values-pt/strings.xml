@@ -34,6 +34,11 @@
     <string name="exception_unexpected_error">Erro inesperado</string>
 
 
+    <!-- Generic -->
+    <string name="back">Voltar</string>
+    <string name="confirm">Confirmar</string>
+    <string name="cancel">Cancelar</string>
+
     <!-- Notes List -->
     <string name="my_notes">As Minhas Notas</string>
     <string name="no_notes_yet">Ainda não há notas</string>
@@ -41,6 +46,8 @@
     <string name="retry">Tentar novamente</string>
     <string name="add_note">Adicionar Nota</string>
     <string name="delete_note">Eliminar Nota</string>
+    <string name="delete_note_confirmation_title">Eliminar Nota</string>
+    <string name="delete_note_confirmation_message">Tem a certeza de que pretende eliminar esta nota?</string>
     <string name="logout">Terminar sessão</string>
 
     <string name="failed_load_notes">Falha ao carregar as notas</string>
@@ -55,7 +62,6 @@
     <string name="content">Conteúdo</string>
     <string name="use_gps_location">Usar localização GPS atual</string>
     <string name="save_note">Guardar Nota</string>
-    <string name="back">Voltar</string>
     <string name="title_cannot_be_blank">O título não pode estar em branco</string>
 
     <string name="failed_load_note">Falha ao carregar a nota</string>
