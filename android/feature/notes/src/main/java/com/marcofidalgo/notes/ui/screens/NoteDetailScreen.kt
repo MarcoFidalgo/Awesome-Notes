@@ -59,6 +59,7 @@ fun NoteDetailScreen(
     onBackClick: () -> Unit,
     onShowSnackbar: (String) -> Unit,
     viewModel: NoteDetailViewModel = hiltViewModel<NoteDetailViewModel, NoteDetailViewModel.Factory>(
+        key = noteId,
         creationCallback = { factory -> factory.create(userId, noteId) }
     )
 ) {
@@ -204,7 +205,7 @@ fun NoteDetailContent(
                         Spacer(modifier = Modifier.height(24.dp))
 
                         AwesomeButton(
-                            text = stringResource(LR.string.save_note),
+                            text = stringResource(if (isEditing) LR.string.update_note else LR.string.create_note),
                             onClick = onSaveClick,
                             isLoading = uiState.isSaving
                         )

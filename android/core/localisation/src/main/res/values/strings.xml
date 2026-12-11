@@ -63,9 +63,11 @@
     <string name="title">Title</string>
     <string name="content">Content</string>
     <string name="use_gps_location">Use current GPS location</string>
-    <string name="save_note">Save Note</string>
+    <string name="create_note">Save Note</string>
+    <string name="update_note">Update Note</string>
     <string name="title_cannot_be_blank">Title cannot be blank</string>
 
     <string name="failed_load_note">Failed to load note</string>
     <string name="failed_save_note">Failed to save note</string>
+    <string name="success_update_note">Note updated successfully</string>
 </resources>

@@ -140,4 +140,81 @@ class NoteDetailViewModelTest {
         assertEquals(38.7167, viewModel.uiState.value.latitude)
         assertEquals(-9.1333, viewModel.uiState.value.longitude)
     }
+
+    @Test
+    fun `when noteId is provided loadNote fetches note details and updates ui state`() = runTest {
+        // Arrange
+        val savedStateHandle = SavedStateHandle()
+        val existingNote = NoteResponse(
+            id = "note-123",
+            title = "Saved Note Title",
+            content = "Saved Note Content",
+            latitude = 38.71,
+            longitude = -9.13,
+            createdAt = "2025-02-17T12:00:00Z",
+            updatedAt = "2025-02-17T12:00:00Z"
+        )
+        coEvery { noteRepository.getNoteById("note-123", "user-123") } returns NetworkResult.Success(existingNote)
+
+        // Act
+        val viewModel = NoteDetailViewModel("user-123", "note-123", locationTracker, noteRepository, savedStateHandle)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Assert
+        assertTrue(viewModel.isEditing)
+        assertFalse(viewModel.uiState.value.isLoading)
+        assertEquals("Saved Note Title", viewModel.uiState.value.title)
+        assertEquals("Saved Note Content", viewModel.uiState.value.content)
+        assertTrue(viewModel.uiState.value.useCurrentLocation)
+        assertEquals(38.71, viewModel.uiState.value.latitude)
+        assertEquals(-9.13, viewModel.uiState.value.longitude)
+        assertEquals("Saved Note Title", savedStateHandle.get<String>("title"))
+        assertEquals("note-123", savedStateHandle.get<String>("noteId"))
+    }
+
+    @Test
+    fun `when noteId is provided and loadNote fails, loadError is set in ui state`() = runTest {
+        // Arrange
+        val savedStateHandle = SavedStateHandle()
+        coEvery { noteRepository.getNoteById("note-123", "user-123") } returns NetworkResult.Error(404, "Not Found")
+
+        // Act
+        val viewModel = NoteDetailViewModel("user-123", "note-123", locationTracker, noteRepository, savedStateHandle)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Assert
+        assertFalse(viewModel.uiState.value.isLoading)
+        assertTrue(viewModel.uiState.value.loadError != null)
+    }
+
+    @Test
+    fun `saveNote with existing noteId updates note`() = runTest {
+        // Arrange
+        val savedStateHandle = SavedStateHandle()
+        val existingNote = NoteResponse(
+            id = "note-123",
+            title = "Old Title",
+            content = "Old Content",
+            createdAt = "2025-02-17T12:00:00Z",
+            updatedAt = "2025-02-17T12:00:00Z"
+        )
+        coEvery { noteRepository.getNoteById("note-123", "user-123") } returns NetworkResult.Success(existingNote)
+
+        val updatedNote = existingNote.copy(title = "Updated Title", content = "Updated Content")
+        coEvery { noteRepository.updateNote(id = "note-123", userId = "user-123", title = "Updated Title", content = "Updated Content", latitude = any(), longitude = any()) } returns NetworkResult.Success(updatedNote)
+
+        val viewModel = NoteDetailViewModel("user-123", "note-123", locationTracker, noteRepository, savedStateHandle)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Act
+        viewModel.onTitleChanged("Updated Title")
+        viewModel.onContentChanged("Updated Content")
+        viewModel.saveNote()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        // Assert
+        assertFalse(viewModel.uiState.value.isSaving)
+        assertEquals("", viewModel.uiState.value.title)
+        assertEquals("", viewModel.uiState.value.content)
+    }
 }
