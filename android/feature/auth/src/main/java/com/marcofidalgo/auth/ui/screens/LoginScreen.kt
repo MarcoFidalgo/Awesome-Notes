@@ -17,15 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -35,7 +27,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -46,8 +37,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -55,7 +44,10 @@ import com.marcofidalgo.auth.viewmodel.LoginViewModel
 import com.marcofidalgo.designsystem.UiState
 import com.marcofidalgo.designsystem.UiText
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
+import com.marcofidalgo.designsystem.ui.components.AwesomeButton
+import com.marcofidalgo.designsystem.ui.components.AwesomeTextField
 import com.marcofidalgo.designsystem.ui.components.ErrorMessage
+import com.marcofidalgo.designsystem.ui.components.PasswordTextField
 import com.marcofidalgo.network.data.remote.dto.UserResponse
 import com.marcofidalgo.core.designsystem.R as DR
 import com.marcofidalgo.localisation.R as LR
@@ -101,7 +93,6 @@ fun LoginContent(
     onNavigateToRegister: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var isPasswordVisible by remember { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
 
     Surface(
@@ -154,10 +145,10 @@ fun LoginContent(
 
                 Spacer(modifier = Modifier.height(32.dp))
 
-                OutlinedTextField(
+                AwesomeTextField(
                     value = username,
                     onValueChange = onUsernameChange,
-                    label = { Text(stringResource(LR.string.username)) },
+                    label = stringResource(LR.string.username),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(
@@ -168,27 +159,11 @@ fun LoginContent(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                OutlinedTextField(
+                PasswordTextField(
                     value = password,
                     onValueChange = onPasswordChange,
-                    label = { Text(stringResource(LR.string.password)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                    visualTransformation = if (isPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    trailingIcon = {
-                        IconButton(onClick = { isPasswordVisible = !isPasswordVisible }) {
-                            Icon(
-                                imageVector = if (isPasswordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                contentDescription = if (isPasswordVisible) stringResource(LR.string.hide_password) else stringResource(
-                                    LR.string.show_password
-                                )
-                            )
-                        }
-                    },
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Password,
-                        imeAction = ImeAction.Done
-                    )
+                    label = stringResource(LR.string.password),
+                    imeAction = ImeAction.Done
                 )
 
                 if (uiState is UiState.Error) {
@@ -200,22 +175,11 @@ fun LoginContent(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                Button(
+                AwesomeButton(
+                    text = stringResource(LR.string.sign_in),
                     onClick = onLoginClick,
-                    enabled = uiState !is UiState.Loading,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                ) {
-                    if (uiState is UiState.Loading) {
-                        CircularProgressIndicator(
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            strokeWidth = 2.dp
-                        )
-                    } else {
-                        Text(stringResource(LR.string.sign_in))
-                    }
-                }
+                    isLoading = uiState is UiState.Loading
+                )
 
                 Spacer(modifier = Modifier.height(16.dp))
 

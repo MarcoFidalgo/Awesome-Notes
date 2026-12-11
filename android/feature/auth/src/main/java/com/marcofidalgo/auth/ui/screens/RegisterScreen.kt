@@ -18,7 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -47,9 +46,10 @@ import com.marcofidalgo.designsystem.UiEffect
 import com.marcofidalgo.designsystem.UiState
 import com.marcofidalgo.designsystem.UiText
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
+import com.marcofidalgo.designsystem.ui.components.AwesomeTextField
 import com.marcofidalgo.designsystem.ui.components.ErrorMessage
 import com.marcofidalgo.designsystem.ui.components.PasswordTextField
-import com.marcofidalgo.designsystem.ui.components.PrimaryButton
+import com.marcofidalgo.designsystem.ui.components.AwesomeButton
 import com.marcofidalgo.network.data.remote.dto.UserResponse
 import kotlinx.coroutines.flow.collectLatest
 import com.marcofidalgo.core.designsystem.R as DR
@@ -167,10 +167,10 @@ fun RegisterContent(
 
                 Spacer(modifier = Modifier.height(32.dp))
 
-                OutlinedTextField(
+                AwesomeTextField(
                     value = username,
                     onValueChange = onUsernameChange,
-                    label = { Text(stringResource(LR.string.username)) },
+                    label = stringResource(LR.string.username),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(
@@ -206,7 +206,7 @@ fun RegisterContent(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                PrimaryButton(
+                AwesomeButton(
                     text = stringResource(LR.string.register),
                     onClick = onRegisterClick,
                     isLoading = uiState is UiState.Loading

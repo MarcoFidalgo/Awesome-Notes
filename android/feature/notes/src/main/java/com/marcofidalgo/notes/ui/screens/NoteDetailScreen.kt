@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.CircularProgressIndicator
@@ -33,6 +34,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -43,7 +46,7 @@ import com.marcofidalgo.designsystem.UiText
 import com.marcofidalgo.designsystem.theme.AwesomeNotesTheme
 import com.marcofidalgo.designsystem.ui.components.AwesomeTextField
 import com.marcofidalgo.designsystem.ui.components.ErrorMessage
-import com.marcofidalgo.designsystem.ui.components.PrimaryButton
+import com.marcofidalgo.designsystem.ui.components.AwesomeButton
 import com.marcofidalgo.notes.ui.components.details.UseGpsLocationRow
 import com.marcofidalgo.notes.viewmodel.NoteDetailUiState
 import com.marcofidalgo.notes.viewmodel.NoteDetailViewModel
@@ -162,6 +165,10 @@ fun NoteDetailContent(
                             onValueChange = onTitleChange,
                             label = stringResource(LR.string.title),
                             singleLine = true,
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.Text,
+                                imeAction = ImeAction.Next
+                            ),
                             modifier = Modifier.fillMaxWidth()
                         )
 
@@ -172,6 +179,10 @@ fun NoteDetailContent(
                             onValueChange = onContentChange,
                             label = stringResource(LR.string.content),
                             singleLine = false,
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.Text,
+                                imeAction = ImeAction.Next
+                            ),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(160.dp)
@@ -192,7 +203,7 @@ fun NoteDetailContent(
 
                         Spacer(modifier = Modifier.height(24.dp))
 
-                        PrimaryButton(
+                        AwesomeButton(
                             text = stringResource(LR.string.save_note),
                             onClick = onSaveClick,
                             isLoading = uiState.isSaving
