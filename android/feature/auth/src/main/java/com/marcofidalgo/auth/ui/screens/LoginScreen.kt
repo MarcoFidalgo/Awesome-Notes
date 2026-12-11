@@ -55,7 +55,7 @@ import com.marcofidalgo.localisation.R as LR
 @Composable
 fun LoginScreen(
     onNavigateToRegister: () -> Unit,
-    onLoginSuccess: (userId: String) -> Unit,
+    onLoginSuccess: (userId: String, username: String) -> Unit,
     viewModel: LoginViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -66,7 +66,7 @@ fun LoginScreen(
     LaunchedEffect(uiState) {
         if (uiState is UiState.Success) {
             val user = (uiState as UiState.Success).data
-            onLoginSuccess(user.id)
+            onLoginSuccess(user.id, user.username)
             viewModel.resetState()
         }
     }

@@ -42,13 +42,15 @@
     <!-- Notes List -->
     <string name="my_notes">As Minhas Notas</string>
     <string name="no_notes_yet">Ainda não há notas</string>
-    <string name="no_notes_subtitle">Toque no botão + abaixo para criar a sua primeira nota.</string>
+    <string name="no_notes_subtitle">Toque no botão \"+\" abaixo para criar a sua primeira nota.</string>
     <string name="retry">Tentar novamente</string>
     <string name="add_note">Adicionar Nota</string>
     <string name="delete_note">Eliminar Nota</string>
     <string name="delete_note_confirmation_title">Eliminar Nota</string>
     <string name="delete_note_confirmation_message">Tem a certeza de que pretende eliminar esta nota?</string>
     <string name="logout">Terminar sessão</string>
+    <string name="welcome_user">Bem-vindo, %s</string>
+    <string name="your_notes">As suas notas</string>
 
     <string name="failed_load_notes">Falha ao carregar as notas</string>
     <string name="failed_delete_note">Falha ao eliminar a nota</string>

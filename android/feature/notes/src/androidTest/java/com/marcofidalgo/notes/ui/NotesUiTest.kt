@@ -45,6 +45,7 @@ class NotesUiTest {
 
         composeTestRule.setContent {
             NotesListContent(
+                username = "Marco",
                 uiState = UiState.Success(sampleNotes),
                 onNoteClick = { clickedNoteId = it },
                 onLogout = { logoutCalled = true },
@@ -53,6 +54,9 @@ class NotesUiTest {
             )
         }
 
+        // Verify welcome greeting and your notes header are displayed
+        composeTestRule.onNodeWithText(context.getString(LR.string.welcome_user, "Marco")).assertIsDisplayed()
+        composeTestRule.onNodeWithText(context.getString(LR.string.your_notes)).assertIsDisplayed()
         composeTestRule.onNodeWithText("Grocery List with Special Characters !@#$%").assertIsDisplayed()
 
         // Simulate user clicking on the note

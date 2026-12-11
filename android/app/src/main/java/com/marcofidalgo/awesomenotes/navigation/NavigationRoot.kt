@@ -41,8 +41,8 @@ fun NavigationRoot(
                 onNavigateToRegister = {
                     backstack.add(AuthRoute.Register)
                 },
-                onLoginSuccess = { userId ->
-                    backstack.add(NotesRoute.NotesList(userId = userId))
+                onLoginSuccess = { userId, username ->
+                    backstack.add(NotesRoute.NotesList(userId = userId, username = username))
                 }
             )
         }
@@ -52,8 +52,8 @@ fun NavigationRoot(
                 onNavigateToLogin = {
                     backstack.removeLastOrNull()
                 },
-                onRegisterSuccess = { userId ->
-                    backstack.add(NotesRoute.NotesList(userId = userId))
+                onRegisterSuccess = { userId, username ->
+                    backstack.add(NotesRoute.NotesList(userId = userId, username = username))
                 },
                 onShowSnackbar = showSnackbar
             )
@@ -62,8 +62,9 @@ fun NavigationRoot(
         entry<NotesRoute.NotesList> { key ->
             NotesListScreen(
                 userId = key.userId,
+                username = key.username,
                 onNoteClick = { noteId ->
-                    backstack.add(NotesRoute.NoteDetail(noteId = noteId, userId = key.userId))
+                    backstack.add(NotesRoute.NoteDetail(noteId = noteId, userId = key.userId, username = key.username))
                 },
                 onLogout = {
                     backstack.clear()

@@ -56,6 +56,7 @@ import com.marcofidalgo.localisation.R as LR
 @Composable
 fun NotesListScreen(
     userId: String,
+    username: String?,
     onNoteClick: (noteId: String?) -> Unit,
     onLogout: () -> Unit,
     onShowSnackbar: (String) -> Unit,
@@ -85,6 +86,7 @@ fun NotesListScreen(
     }
 
     NotesListContent(
+        username = username,
         uiState = uiState,
         noteToDelete = noteToDelete,
         isDeleting = isDeleting,
@@ -100,6 +102,7 @@ fun NotesListScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NotesListContent(
+    username: String? = null,
     uiState: UiState<List<NoteResponse>>,
     noteToDelete: NoteResponse? = null,
     isDeleting: Boolean = false,
@@ -118,7 +121,26 @@ fun NotesListContent(
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text(stringResource(LR.string.my_notes)) },
+                    title = {
+                        Column {
+                            if (!username.isNullOrBlank()) {
+                                Text(
+                                    text = stringResource(LR.string.welcome_user, username),
+                                    style = MaterialTheme.typography.titleLarge
+                                )
+                                Text(
+                                    text = stringResource(LR.string.your_notes),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            } else {
+                                Text(
+                                    text = stringResource(LR.string.my_notes),
+                                    style = MaterialTheme.typography.titleLarge
+                                )
+                            }
+                        }
+                    },
                     actions = {
                         IconButton(onClick = onLogout) {
                             Icon(
@@ -303,6 +325,7 @@ private fun NotesListLightPreview() {
     )
     AwesomeNotesTheme(darkTheme = false) {
         NotesListContent(
+            username = "Marco",
             uiState = UiState.Success(sampleNotes),
             onNoteClick = {},
             onLogout = {},
@@ -328,6 +351,7 @@ private fun NotesListDarkPreview() {
     )
     AwesomeNotesTheme(darkTheme = true) {
         NotesListContent(
+            username = "Marco",
             uiState = UiState.Success(sampleNotes),
             onNoteClick = {},
             onLogout = {},
