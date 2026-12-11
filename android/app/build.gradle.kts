@@ -29,6 +29,11 @@ android {
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
+        create("debugSlow") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".slow"   // installs alongside normal debug
+            matchingFallbacks += "debug"    // for modules without debugSlow
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
@@ -73,4 +78,7 @@ dependencies {
     // Hilt
     implementation(libs.bundles.hilt)
     ksp(libs.hilt.compiler)
+
+    // Slow Network Custom Debug build
+    "debugSlowImplementation"(libs.androidx.compose.ui.tooling)
 }

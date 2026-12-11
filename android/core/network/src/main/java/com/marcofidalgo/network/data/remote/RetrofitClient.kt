@@ -1,7 +1,9 @@
 package com.marcofidalgo.network.data.remote
 
+import com.marcofidalgo.core.network.BuildConfig
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -22,9 +24,15 @@ object RetrofitClient {
         }
     }
 
+    val slowNetwork = Interceptor { chain ->
+        Thread.sleep(3_000)
+        chain.proceed(chain.request())
+    }
+
     val okHttpClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
             .addInterceptor(loggingInterceptor)
+            .apply { if (BuildConfig.SLOW_NETWORK) addInterceptor(slowNetwork) }
             .build()
     }
 
